@@ -97,20 +97,25 @@ function start() {
   const spin = { a: 0, v: 0, drag: false };
   let time = 0, travel = 0, rush = 0, first = 0;
 
+  // The rings hold 17 pages: the current sites, with earlier ones between them
+  const now = projects.flatMap((p, i) => p.now && !p.soon ? [i] : []), past = projects.flatMap((p, i) => p.now ? [] : [i]);
+  const ringed = now.flatMap((n, k) => k < now.length - 1 ? [n, past[k]] : [n]);
+  const seat = projects.map((_, i) => ringed.indexOf(i));
+
   const layouts = {
     ring(i, o, s = stage.ring) {
-      const w = Math.min(s.w * .19, s.h / 7.7), r = w * 2.95;
-      const a = i / pages.length * Math.PI * 2 + spin.a;
+      const n = seat[i], w = n < 0 ? 0 : Math.min(s.w * .172, s.h / 7.7), r = Math.min(s.w * .172, s.h / 7.7) * 3.3;
+      const a = Math.max(n, 0) / ringed.length * Math.PI * 2 + spin.a;
       tilt.setFromEuler(e.set(.13 + mouse.y * .06, 0, mouse.x * -.03));
       o.p.set(Math.sin(a) * r, 0, Math.cos(a) * r);
       const f = Math.max(0, Math.cos(a));
       o.p.y = s.h * .45 + pages[i].lift * w * .35;
       o.p.x *= 1 + pages[i].lift * .12; o.p.z *= 1 + pages[i].lift * .12;
-      const drop = calm.matches ? 1 : clamp(first * .9 - i * .07);
+      const drop = calm.matches ? 1 : clamp(first * .9 - Math.max(n, 0) * .06);
       o.p.y += Math.pow(1 - drop, 3) * H * 1.3;
       o.p.applyQuaternion(tilt); o.p.x += s.x; o.p.y += s.y;
       o.q.copy(tilt).multiply(q.setFromAxisAngle(Y, a));
-      o.w = w; o.span = 1; o.off = 0; o.rip = .16; o.shade = mix(.72, 1, f);
+      o.w = w; o.span = Math.min(1, 5.3 / pages[i].ratio); o.off = 0; o.rip = .16; o.shade = mix(.72, 1, f);
     },
     work(i, o) {
       const s = stage.work, w = Math.min(s.w * (W < 820 ? .62 : .47), s.h * .66), high = 1.34;

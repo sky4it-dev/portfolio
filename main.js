@@ -5,6 +5,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 function openProject(i) {
   const p = projects[i];
+  if (p.soon) { goTo($('r-work'), +i); $('work').scrollIntoView(); return; }
   $('v-name').textContent = p.name;
   $('v-link').href = p.url;
   $('v-img').src = p.full;
@@ -22,16 +23,17 @@ function showList(on) {
 $('r-work').innerHTML = projects.map((p, i) => `
   <article>
     <h3>${p.name}</h3>
+    ${p.now ? `<p class="now">${p.soon ? 'Ongoing project' : 'Current work'} at 2Creative Solutions</p>` : ''}
     <p>${p.desc}</p>
     <p class="stack">${p.stack.join(', ')}</p>
-    <p class="acts"><button type="button" class="button" data-open="${i}">View full page</button>
-      <a href="${p.url}" target="_blank" rel="noopener">Visit site</a></p>
+    ${p.soon ? '' : `<p class="acts"><button type="button" class="button" data-open="${i}">View full page</button>
+      <a href="${p.url}" target="_blank" rel="noopener">Visit site</a></p>`}
   </article>`).join('');
 
 $('grid').innerHTML = projects.map((p, i) => `
   <button type="button" class="shot" data-open="${i}">
     <span><img src="images/card/${p.id}.webp" alt="" width="760" height="${Math.round(760 * p.ratio)}" loading="lazy"></span>
-    ${p.name}
+    ${p.name}${p.soon ? ' (ongoing)' : ''}
   </button>`).join('');
 
 document.addEventListener('click', e => {

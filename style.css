@@ -51,6 +51,7 @@ nav a:hover { text-decoration: underline; }
 .row > * { flex: 0 0 100%; padding-right: 20px; scroll-snap-align: start; scroll-snap-stop: always; }
 .row h3 { font-size: clamp(24px, 2.4vw, 32px); }
 .work .row p { margin-top: 10px; max-width: 48ch; }
+.work .now { margin-top: 4px; color: var(--pink); font-weight: 600; }
 .stack { font-size: 15px; color: #c9d3fb; }
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
 .row .acts { margin-top: 20px; }
