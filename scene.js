@@ -97,14 +97,14 @@ function start() {
   const spin = { a: 0, v: 0, drag: false };
   let time = 0, travel = 0, rush = 0, first = 0;
 
-  // The rings hold 17 pages: the current sites, with earlier ones between them
+  // The rings hold the current sites, with earlier ones between them. The first project starts at the front
   const now = projects.flatMap((p, i) => p.now ? [i] : []), past = projects.flatMap((p, i) => p.now ? [] : [i]);
   const ringed = now.flatMap((n, k) => k < now.length - 1 ? [n, past[k]] : [n]);
   const seat = projects.map((_, i) => ringed.indexOf(i));
 
   const layouts = {
     ring(i, o, s = stage.ring) {
-      const n = seat[i], w = n < 0 ? 0 : Math.min(s.w * .172, s.h / 7.7), r = Math.min(s.w * .172, s.h / 7.7) * 3.3;
+      const n = seat[i], w = n < 0 ? 0 : Math.min(s.w * .172, s.h / 7.7), r = Math.min(s.w * .172, s.h / 7.7) * ringed.length * .195;
       const a = Math.max(n, 0) / ringed.length * Math.PI * 2 + spin.a;
       tilt.setFromEuler(e.set(.13 + mouse.y * .06, 0, mouse.x * -.03));
       o.p.set(Math.sin(a) * r, 0, Math.cos(a) * r);
@@ -369,7 +369,7 @@ function start() {
     mouse.y += ((mouse.ty || 0) - mouse.y) * Math.min(1, dt * 5);
     const moved = scrollY - scrolled; scrolled = scrollY;
     if (!spin.drag) {
-      const idle = calm.matches || hover >= 0 ? 0 : -.0026;
+      const idle = calm.matches || hover >= 0 || first < 6 ? 0 : -.0026;
       spin.v += (idle - spin.v) * Math.min(1, dt * 1.8);
       spin.a += spin.v * dt * 60;
       if (!calm.matches) spin.a -= moved * .0012;
