@@ -10,57 +10,71 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#2c479d">
 <link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="vendor/three.core.min.js">
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="tip" aria-hidden="true"></div>
 
-<header class="hero">
+<header class="hero" id="top">
   <nav class="wrap" aria-label="Main">
     <a class="home" href="#top"><img src="images/sanjay-kumar.webp" alt="" width="44" height="44">Sanjay Kumar</a>
     <span class="links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></span>
   </nav>
-  <div class="wrap intro" id="top">
-    <h1>I build WordPress sites that load fast and hold together all the way down the page.</h1>
-    <div>
-      <p>Senior WordPress developer in Delhi and former Head of UI, with 10+ years of agency work building, securing and maintaining websites.</p>
+  <div class="wrap split">
+    <div class="text">
+      <h1>I build WordPress sites that load fast and hold together all the way down the page.</h1>
+      <p>Senior WordPress developer in Delhi and former Head of UI, with 10+ years of agency work.</p>
       <a class="button" href="#contact">Get in touch</a>
     </div>
+    <div class="stage" id="s-ring"><p class="hint">Drag to spin. Tap a page to open it.</p></div>
   </div>
-  <div class="rail" id="rail" role="group" aria-label="Full-length pages of 15 projects"></div>
-  <p class="wrap note">Fifteen real pages, top to bottom, at the same scale. Pick one to scroll through it.</p>
 </header>
 
 <main>
-  <section class="wrap" id="work">
-    <div class="head">
-      <h2>Work</h2>
-      <div class="filters" id="filters" role="group" aria-label="Filter projects">
-        <button type="button" data-kind="all" aria-pressed="true">All</button>
-        <button type="button" data-kind="business" aria-pressed="false">Business sites</button>
-        <button type="button" data-kind="store" aria-pressed="false">Online stores</button>
-        <button type="button" data-kind="nonwp" aria-pressed="false">Shopify and Webflow</button>
+  <section class="work" id="work">
+    <div class="wrap split flip">
+      <div class="stage" id="s-work"></div>
+      <div class="text">
+        <h2>Work</h2>
+        <div class="row" id="r-work" tabindex="0" role="group" aria-label="Projects"></div>
+        <div class="ctl">
+          <button type="button" data-step="-1" data-row="r-work" aria-label="Previous project">&larr;</button>
+          <button type="button" data-step="1" data-row="r-work" aria-label="Next project">&rarr;</button>
+          <span id="n-work"></span>
+          <button type="button" class="ghost" id="all" aria-expanded="false" aria-controls="grid">See all as a list</button>
+        </div>
       </div>
     </div>
-    <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="wrap grid" id="grid" hidden></div>
   </section>
 
-  <section class="results" id="experience">
-    <div class="wrap">
-      <h2>What changed on the sites I worked on</h2>
-      <dl class="figures">
+  <section class="results">
+    <div class="wrap split">
+      <div class="text">
+        <h2>What changed on the sites I worked on</h2>
+        <dl class="figures">
         <div><dt>50 to 85+</dt><dd>typical Google PageSpeed gain across several high-traffic WordPress sites</dd></div>
         <div><dt>120 to 1</dt><dd>SEO audit errors on a Canadian real estate site, with Semrush Site Health raised to 95+</dd></div>
         <div><dt>30 to 60%</dt><dd>cut from page load times with caching, CDN, lazy loading and Core Web Vitals work</dd></div>
         <div><dt>3 sites</dt><dd>recovered after being hacked, then hardened with Sucuri and two-factor sign-in</dd></div>
       </dl>
+      </div>
+      <div class="stage" id="s-speed"><p class="hint">Press and hold to speed up.</p></div>
     </div>
   </section>
 
-  <section class="wrap" id="history">
-    <h2>Experience</h2>
-    <ol class="jobs">
-      <li>
+  <section class="career" id="experience">
+    <div class="wrap split flip">
+      <div class="stage" id="s-steps"><p class="hint">Tap a step. Wider steps are longer jobs.</p></div>
+      <div class="text">
+        <h2>Experience</h2>
+        <div class="row" id="r-jobs" tabindex="0" role="group" aria-label="Jobs, newest first">
+        <article>
         <p class="when">Apr 2026 to now</p>
         <div><h3>Senior WordPress Developer</h3><p class="where">2Creative Solutions Ltd., remote (Canada)</p>
           <ul>
@@ -70,8 +84,8 @@
             <li>Built a custom WordPress plugin that automates fixes from Semrush audits.</li>
             <li>Build with AI agents connected through MCP servers, and review, test and approve every change before it goes live.</li>
           </ul></div>
-      </li>
-      <li>
+        </article>
+        <article>
         <p class="when">Feb 2023 to Mar 2026</p>
         <div><h3>Head of UI</h3><p class="where">Seahawk Media, remote</p>
           <ul>
@@ -79,8 +93,8 @@
             <li>Set up the Git workflow, UI standards and code reviews, and mentored junior developers.</li>
             <li>Ran performance audits that improved Core Web Vitals, and brought AI-assisted workflows into the team.</li>
           </ul></div>
-      </li>
-      <li>
+        </article>
+        <article>
         <p class="when">Feb 2020 to Jan 2023</p>
         <div><h3>Senior UI and WordPress Developer</h3><p class="where">Seahawk Media, remote</p>
           <ul>
@@ -88,35 +102,41 @@
             <li>Turned Figma, XD and Photoshop designs into responsive WordPress sites for white-label agency clients.</li>
             <li>Built WooCommerce stores with custom checkout flows, and custom themes driven by ACF.</li>
           </ul></div>
-      </li>
-      <li>
+        </article>
+        <article>
         <p class="when">Jun 2017 to Jan 2020</p>
         <div><h3>Senior UI and WordPress Developer</h3><p class="where">Tarasys Info Pvt. Ltd., Noida</p>
           <p>Custom WordPress themes for e-commerce, education and corporate clients.</p></div>
-      </li>
-      <li>
+        </article>
+        <article>
         <p class="when">Oct 2015 to May 2017</p>
         <div><h3>UI and WordPress Developer</h3><p class="where">Sanchay Tech, Delhi</p>
           <p>Responsive UI components and WordPress themes built to design specifications.</p></div>
-      </li>
-      <li>
+        </article>
+        <article>
         <p class="when">Aug 2014 to Oct 2015</p>
         <div><h3>UI Developer</h3><p class="where">Softzenia Technologies India Pvt. Ltd., Delhi</p>
           <p>Front-end components and responsive layouts with design and backend teams.</p></div>
-      </li>
-    </ol>
+        </article>
+        </div>
+        <div class="ctl">
+          <button type="button" data-step="-1" data-row="r-jobs" aria-label="Newer job">&larr;</button>
+          <button type="button" data-step="1" data-row="r-jobs" aria-label="Earlier job">&rarr;</button>
+          <span id="n-jobs"></span>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="about" id="about">
-    <div class="wrap cols">
-      <div class="me">
-        <img src="images/sanjay-kumar.webp" alt="Sanjay Kumar" width="460" height="460" loading="lazy">
-      </div>
-      <div>
+    <div class="wrap split">
+      <div class="text">
+        <img class="face" src="images/sanjay-kumar.webp" alt="Sanjay Kumar" width="120" height="120" loading="lazy">
         <h2>Builder first, with a team lead's habits.</h2>
         <p>I started as a UI developer in 2014, joined Seahawk Media in 2020 and was running its UI team three years later. Today I build and look after WordPress sites end to end: themes, plugins, stores, search and security.</p>
         <p>Updates start with a backup and get tested on staging, with a way to roll back if something breaks.</p>
       </div>
+      <div class="stage" id="s-skills"><p class="hint">Push the skills around, or tap to scatter them.</p></div>
     </div>
     <div class="wrap">
       <dl class="skills">
@@ -137,11 +157,14 @@
 </main>
 
 <footer id="contact">
-  <div class="wrap">
-    <h2>Have a site to build, speed up or rescue?</h2>
-    <p class="mail"><a href="mailto:sanjayk4it@gmail.com">sanjayk4it@gmail.com</a>
-      <button class="button" type="button" id="copy">Copy email</button></p>
-    <p class="links"><a href="https://www.linkedin.com/in/sanjay-wpdev/">LinkedIn</a><a href="https://github.com/sky4it-dev">GitHub</a><span>Delhi, India</span></p>
+  <div class="wrap split">
+    <div class="text">
+      <h2>Have a site to build, speed up or rescue?</h2>
+      <p class="mail"><a href="mailto:sanjayk4it@gmail.com">sanjayk4it@gmail.com</a></p>
+      <button class="button" type="button" id="copy">Copy email</button>
+      <p class="links"><a href="https://www.linkedin.com/in/sanjay-wpdev/">LinkedIn</a><a href="https://github.com/sky4it-dev">GitHub</a><span>Delhi, India</span></p>
+    </div>
+    <div class="stage" id="s-end"></div>
   </div>
 </footer>
 
@@ -156,5 +179,6 @@
 
 <script src="projects.js"></script>
 <script src="main.js"></script>
+<script type="module" src="scene.js"></script>
 </body>
 </html>
