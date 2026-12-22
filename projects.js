@@ -30,10 +30,6 @@ const projects = [
   { id: "whitby-homes", name: "Whitby Homes", url: "https://whitby-homes.ca/", full: "images/site-whitby-homes.webp", ratio: 6.70, now: true,
     desc: "Whitby listings with filters, a guide to eleven neighbourhoods, and advice for people moving to the area.",
     stack: ["WordPress", "Elementor Pro", "Hello child theme", "myRealPage IDX"] },
-  // In progress and behind a login, so it has no link or screenshot yet
-  { id: "siteops", name: "AKR SiteOps", ratio: 1.34, now: true, soon: true,
-    desc: "Private site operations dashboard for Aura Key Realty, with passkey sign-in.",
-    stack: [] },
   { id: "seahawk", name: "Seahawk Media", url: "https://seahawkmedia.com/", full: "images/seahawk.webp", ratio: 6.68,
     desc: "WordPress agency site with a wide service catalogue, white-label offers and a deep content library.",
     stack: ["WordPress", "Elementor Pro", "Hello Theme", "Gutenberg", "AIOSEO", "WP Rocket"] },

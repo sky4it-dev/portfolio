@@ -98,7 +98,7 @@ function start() {
   let time = 0, travel = 0, rush = 0, first = 0;
 
   // The rings hold 17 pages: the current sites, with earlier ones between them
-  const now = projects.flatMap((p, i) => p.now && !p.soon ? [i] : []), past = projects.flatMap((p, i) => p.now ? [] : [i]);
+  const now = projects.flatMap((p, i) => p.now ? [i] : []), past = projects.flatMap((p, i) => p.now ? [] : [i]);
   const ringed = now.flatMap((n, k) => k < now.length - 1 ? [n, past[k]] : [n]);
   const seat = projects.map((_, i) => ringed.indexOf(i));
 
