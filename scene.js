@@ -291,11 +291,13 @@ function start() {
 
   /* ---------- Pointer and touch ---------- */
   const mouse = { x: 0, y: 0, px: -999, py: -999, in: '' };
-  const ray = new T.Raycaster(), ndc = new T.Vector2();
+  const ray = new T.Raycaster(), ndc = new T.Vector2(), face = new T.Vector3();
   const hit = (x, y, list) => {
     ndc.set(x / W * 2 - 1, 1 - y / H * 2);
     ray.setFromCamera(ndc, cam);
-    return ray.intersectObjects(list, false)[0]?.object.userData;
+    const o = ray.intersectObjects(list, false)[0]?.object;
+    // The back of a sheet at the far side of the ring is not a target
+    return o && (o.userData.i === undefined || o.getWorldDirection(face).z > 0) ? o.userData : undefined;
   };
   const sheets = pages.map(p => p.m);
   let hover = -1;
@@ -358,6 +360,8 @@ function start() {
   }
 
   /* ---------- Loop ---------- */
+  measure();
+  spin.a = -Math.atan(stage.ring.x / D); // turn the first page towards the viewer
   let last = performance.now(), scrolled = scrollY, slow = 0, frames = 0;
   gl.setAnimationLoop(now => {
     const dt = Math.min((now - last) / 1000, .1); last = now;
