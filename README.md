@@ -1,14 +1,12 @@
-# Personal Portfolio
+# Personal portfolio
 
-This repository contains some of my developed websites portfolio.
+Portfolio of Sanjay Kumar, senior WordPress developer.
 
-## Live Site
+Live site: https://sky4it-dev.github.io/portfolio/
 
-https://github.com/sky4it-dev
+Plain HTML, CSS and JavaScript with no build step.
 
-## Features
-
-* Full website preview cards
-* Hover scroll project screenshots
-* Responsive grid layout
-* Modern dark UI
+* `index.html`: page text, experience, skills and contact details
+* `projects.js`: the project list, with notes on adding one
+* `style.css`: colours are set at the top
+* `images/`: full-page screenshots, with smaller copies in `card/` and `rail/`
