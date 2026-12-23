@@ -1,14 +1,17 @@
-# Personal Portfolio
+# Personal portfolio
 
-This repository contains some of my developed websites portfolio.
+Portfolio of Sanjay Kumar, WordPress developer.
 
-## Live Site
+Live site: https://sky4it-dev.github.io/portfolio/
 
-https://github.com/sky4it-dev
+Plain HTML, CSS and JavaScript with no build step. The 3D uses three.js, kept in `vendor/`.
 
-## Features
+* `index.html`: page text, experience, questions and contact
+* `projects.js`: the project list, with notes on adding one
+* `main.js`: services, tools and page behaviour. The service and tool text is at the top
+* `bubbles.js`: the technology bubbles at the top of the page
+* `scene.js`: the 3D object that follows the page, the bubbles, the case studies and the stars
+* `style.css`: colours are set at the top
+* `images/`: full-page screenshots, with crops in `thumb/` (every site) and `plate/` (current sites, used in 3D)
 
-* Full website preview cards
-* Hover scroll project screenshots
-* Responsive grid layout
-* Modern dark UI
+To run it locally, use a small web server (for example `npx serve`), because browsers block modules opened straight from disk.

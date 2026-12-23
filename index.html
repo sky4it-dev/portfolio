@@ -1,363 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sanjay Kumar — UI & WordPress Developer</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sanjay Kumar, WordPress developer</title>
+<meta name="description" content="Sanjay Kumar builds, speeds up, rescues and looks after WordPress websites for businesses and agencies. Based in Delhi, working worldwide.">
+<meta property="og:title" content="Sanjay Kumar, WordPress developer">
+<meta property="og:description" content="WordPress websites built properly, made fast and kept healthy. See 20+ live sites.">
+<meta name="theme-color" content="#0f0d3d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="vendor/three.core.min.js">
 </head>
 <body>
+<a class="skip" href="#work">Skip to work</a>
+<div id="sky" aria-hidden="true"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
 
-<aside>
-  <div class="profile-wrap">
-    <div class="avatar-ring">
-      <img src="https://avatars.githubusercontent.com/u/266275421?v=4" alt="Sanjay Kumar">
-    </div>
-    <div class="name-block">
-      <h1>Sanjay<br><span>Kumar</span></h1>
-      <div class="title-badge">WordPress Developer</div><div class="title-badge">UI Developer</div>
-    </div>
-  </div>
-  <div class="divider"></div>
-  <p class="bio">10+ years building scalable, high-performance websites for global clients — from startups to enterprise brands.</p>
-  <!--<div class="divider"></div>
-  <div class="stats">
-    <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Years exp.</div></div>
-    <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Projects</div></div>
-  </div>-->
-  <div class="divider"></div>
-  <p class="section-label">Skills</p>
-  <div class="skill-tags">
-    <span class="skill-tag">WordPress</span>
-    <span class="skill-tag">WooCommerce</span>
-    <span class="skill-tag">Elementor</span>
-    <span class="skill-tag">Divi</span>
-    <span class="skill-tag">Gutenberg</span>
-    <span class="skill-tag">Others Builders</span>
-    <span class="skill-tag">Figma to WP</span>
-    <span class="skill-tag">Webflow</span>
-    <span class="skill-tag">Shopify</span>
-    <span class="skill-tag">Speed Optimization</span>
-    <span class="skill-tag">HTML / CSS</span>
-    <span class="skill-tag">JavaScript</span>
-    <span class="skill-tag">PHP</span>
-    <span class="skill-tag">MySQL</span>
-  </div>
-  <div class="social-links">
-    <a href="https://github.com/sky4it-dev" target="_blank" class="social-link">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.03c-3.34.72-4.04-1.6-4.04-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-      GitHub
-    </a>
-    <a href="https://www.linkedin.com/in/sanjay-kumar-6b1aa065/" target="_blank" class="social-link">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.26 2.36 4.26 5.44v6.3zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM3.56 20.45h3.55V9H3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg>
-      LinkedIn
-    </a>
-    <a href="mailto:sanjayk4it@gmail.com" class="social-link">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      sanjayk4it@gmail.com
-    </a>
-  </div>
-</aside>
+<header class="top">
+  <a class="home" href="#top"><img src="images/sanjay-kumar.webp" alt="" width="40" height="40">Sanjay Kumar</a>
+  <a class="btn glass" href="#contact">Start a project</a>
+</header>
+
+<nav class="dock glass" aria-label="Sections">
+  <a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+  <a href="#services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l4 5-9 11L3 9zM3 9h18M9 9l3 11 3-11"/></svg><span>Services</span></a>
+  <a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg><span>Work</span></a>
+  <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c.8-4 4-6 7.500-6s6.700 2 7.500 6"/></svg><span>About</span></a>
+  <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6h17v12h-17zM4 6.500l8 6.500 8-6.500"/></svg><span>Contact</span></a>
+</nav>
 
 <main>
-  <div class="topbar">
-    <div class="topbar-left">Portfolio / <span>projects</span></div>
-    <a href="mailto:sanjayk4it@gmail.com" class="hire-btn">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-      Contact Me
-    </a>
-  </div>
- <!-- <div class="grid-header">
-    <h2>Selected Work</h2>
-    <span class="project-count">18 projects</span>
-  </div> -->
-  <section class="portfolio" id="portfolio"></section>
-</main>
+  <section class="hero" id="top">
+    <div class="text">
+      <h1>Websites that work as hard as you do.</h1>
+      <p class="lead">I’m Sanjay Kumar, a WordPress developer in Delhi. I build new sites, make slow ones fast, bring hacked ones back, and look after them once they’re live.</p>
+      <ul class="facts">
+        <li><b>10+</b>years of building websites</li>
+        <li><b>100+</b>WordPress projects delivered</li>
+        <li class="ai"><b>Claude + MCP</b>AI-assisted builds, checked by me</li>
+      </ul>
+      <p class="acts"><a class="btn solid" href="#work">See my work</a><a class="btn glass" href="#services">What I do</a></p>
+    </div>
+    <div class="stage grab" id="s-hero"><p class="hint" id="bubblesay" role="status">Throw the bubbles around, or tap one to pop it.</p></div>
+  </section>
 
-<!-- LIGHTBOX -->
-<div class="lb-overlay" id="lightbox">
-  <div class="lb-box" id="lb-box">
-    <img class="lb-img" id="lb-img" src="" alt="">
-    <div class="lb-body">
-      <div class="lb-header">
-        <div class="lb-title" id="lb-title"></div>
-        <button class="lb-close" id="lb-close">✕</button>
-      </div>
-      <p class="lb-desc" id="lb-desc"></p>
-      <div class="lb-stack-label">Tech Stack</div>
-      <div class="lb-stack" id="lb-stack"></div>
-      <div class="lb-footer">
-        <a href="#" class="lb-visit-btn" id="lb-btn" target="_blank" rel="noopener noreferrer">
-          Visit Website
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        </a>
-        <div class="lb-legend">
-          <span class="lb-legend-item"><span class="dot dot-wp"></span>WordPress</span>
-          <span class="lb-legend-item"><span class="dot dot-builder"></span>Builder</span>
-          <span class="lb-legend-item"><span class="dot dot-theme"></span>Theme</span>
-          <span class="lb-legend-item"><span class="dot dot-plugin"></span>Plugin</span>
+  <section class="say" aria-label="Introduction">
+    <p id="say">A website’s real test comes long after launch day, when pages have piled up, updates are waiting and nobody remembers how it was put together. I build for that day. Clean structure, tested updates and a site your own team can edit without fear.</p>
+  </section>
+
+  <section class="services" id="services">
+    <h2>What does your website need?</h2>
+    <div class="tabs" role="tablist" aria-label="Services" id="tabs"></div>
+    <div class="pair">
+      <div class="stage" id="s-services"></div>
+      <div class="panel" id="panel" role="tabpanel" tabindex="0"></div>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <h2>Eight sites I look after right now</h2>
+    <p class="lead">Built and maintained with 2Creative Solutions, an agency in Canada. Swipe through, then open any page in full.</p>
+    <div class="stage grab" id="s-work"></div>
+    <div class="cases" id="cases" tabindex="0" role="group" aria-label="Case studies"></div>
+    <div class="ctl">
+      <button type="button" class="round glass" id="prev" aria-label="Previous site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span id="count"></span>
+      <button type="button" class="round glass" id="next" aria-label="Next site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </section>
+
+  <section class="results" id="results">
+    <div class="pair flip">
+      <div class="stage" id="s-results"></div>
+      <div class="text">
+        <h2>Slide from before to after</h2>
+        <p class="lead">These figures come from sites I’ve worked on. Move the slider and watch the engine wake up.</p>
+        <div class="slide">
+          <input type="range" id="boost" min="0" max="100" value="0" aria-label="Before to after">
+          <p><span>Before</span><span>After</span></p>
         </div>
+        <dl id="gauges">
+          <div><dt>Google PageSpeed score</dt><dd data-a="50" data-b="85" data-end="85+">50</dd><dd class="note">Typical move across several high-traffic WordPress sites, from about 50 to 85 or more.</dd></div>
+          <div><dt>SEO audit errors</dt><dd data-a="120" data-b="0" data-end="0">120</dd><dd class="note">On brampton-homes.ca, after fixing redirects, titles and descriptions on 100+ pages.</dd></div>
+          <div><dt>Page load time saved</dt><dd data-a="0" data-b="60" data-u="%" data-end="30 to 60%">0%</dd><dd class="note">From caching, a content delivery network, lighter images and less code.</dd></div>
+        </dl>
       </div>
     </div>
-  </div>
-</div>
+  </section>
 
-<script>
-const projects = [
-  {
-    name: "Seahawk Media",
-    url: "https://seahawkmedia.com/",
-    img: "images/seahawk.webp",
-    desc: "A full-service WordPress agency offering custom development, maintenance, speed optimisation, and white-label services to businesses and web hosts worldwide. The site showcases a wide service portfolio with deep content marketing.",
-    tags: ["WordPress", "Hello Theme", "Elementor Pro", "Mega Menu", "Gutenberg", "AIOSEO", "WP Rocket"],
-    stack: [
-      { label: "WordPress", type: "wp" },
-      { label: "Hello Theme", type: "theme" },
-      { label: "Elementor Pro", type: "builder" },
-      { label: "Gutenberg (for blogs)", type: "builder" },
-      { label: "AIOSEO", type: "plugin" },
-      { label: "WP Rocket", type: "plugin" },
-    ]
-  },
-  {
-    name: "Rhema Executives",
-    url: "https://rhemaexecutives.com/",
-    img: "images/site-rhema.webp",
-    desc: "Global executive search and leadership hiring firm with a bold, people-first approach. The site presents expertise, open career listings, and team profiles in a clean corporate layout.",
-    tags: ["WordPress", "Hello Theme", "Elementor Pro", "Cookie Notice"],
-    stack: [
-      { label: "WordPress", type: "wp" },
-      { label: "Hello Theme", type: "theme" },
-      { label: "Elementor Pro", type: "builder" },
-      { label: "Cookie Notice", type: "plugin" },
-    ]
-  },
-  {
-    name: "Flokonad",
-    url: "https://flokonad.ca/",
-    img: "images/site-flokonad.webp",
-    desc: "French-Canadian board game retailer celebrating play and conviviality all year round. A bilingual WooCommerce store with seasonal promotions, online catalogue, and Polylang multilingual support.",
-    tags: ["WordPress", "Hello Theme", "Elementor Pro", "WooCommerce", "AIOSEO", "GTranslate"],
-    stack: [
-      { label: "WordPress", type: "wp" },
-      { label: "Hello Theme", type: "theme" },
-      { label: "Elementor Pro", type: "builder" },
-      { label: "WooCommerce", type: "builder" },
-      { label: "AIOSEO", type: "plugin" },
-      { label: "GTranslate", type: "plugin" },
-    ]
-  },
-  {
-    name: "Deli Chic",
-    url: "https://delichic.co.in/",
-    img: "images/site-delichic.webp",
-    desc: "New Delhi-based premium meat and food delivery WooCommerce store. Features category filtering, a digital wallet system, WhatsApp ordering integration, and Facebook Pixel conversion tracking.",
-    tags: ["WordPress", "Twenty", "Elementor Pro", "WooCommerce", "WP Popups"],
-    stack: [
-      { label: "WordPress", type: "wp" },
-      { label: "Twenty", type: "theme" },
-      { label: "Elementor Pro", type: "builder" },
-      { label: "WooCommerce", type: "builder" },
-      { label: "WP Popups", type: "plugin" },
-    ]
-  }, 
-  {
-    name: "Kilpatrick CPA",
-    url: "https://kilpatrickcpa.ca/",
-    img: "images/site-kilpatrickcpa.webp",
-    desc: "Vancouver-based Chartered Professional Accountants offering taxation, estate planning, bookkeeping, and data analytics. Integrates a CCH iFirm client portal with a detailed service taxonomy.",
-    tags: ["WordPress", "Hello Theme", "Elementor Pro", "Bloom", "Cookie Law Info"],
-    stack: [
-      { label: "WordPress", type: "wp" },
-      { label: "Hello Theme", type: "theme" },
-      { label: "Elementor Pro", type: "builder" },
-      { label: "Gravity Forms", type: "plugin" },
-      { label: "Bloom (Email Opt-in)", type: "plugin" },
-      { label: "Cookie Law Info", type: "plugin" },
-    ]
-  },
-  {
-    name: "Inertia",
-    url: "https://www.inertiapd.com/",
-    img: "images/site-inertiapd.webp",
-    desc: "Product development company specialising in industrial design, prototyping, and manufacturing strategy. Features a rich service architecture, case studies, and custom SVG-driven animations throughout.",
-    tags: ["WordPress", "Hello Theme", "Elementor Pro", "Essential Addons", "AIOSEO", "WP Rocket"],
-    stack: [
-      { label: "WordPress", type: "wp" },
-      { label: "Hello Theme", type: "theme" },
-      { label: "Elementor Pro", type: "builder" },
-      { label: "Essential Addons", type: "plugin" },
-      { label: "Cookie Law Info", type: "plugin" },
-      { label: "AIOSEO", type: "plugin" },
-      { label: "WP Rocket", type: "plugin" },
-    ]
-  },
-  {
-    name: "Domaine Madeleine",
-    url: "https://domainemadeleine.com/",
-    img: "images/site-domaine.webp",
-    desc: "Romantic waterfront boutique hotel near Olympic National Park, Port Angeles WA. Elegant WordPress site with cinematic video hero, room gallery, and ThinkReservations booking integration.",
-    tags: ["WordPress", "Astra Theme", "Gutenberg"],
-    stack: [
-      { label: "WordPress", type: "wp" },
-      { label: "Astra Theme", type: "theme" },
-      { label: "Gutenberg", type: "builder" },
-    ]
-  },  
-  {
-    name: "Smart Joules",
-    url: "https://smartjoules.co.in/",
-    img: "images/site-smartjoules.webp",
-    desc: "Indian energy efficiency company using IoT and AI to reduce energy consumption in commercial buildings. Built on a fully custom WordPress theme with full-screen video hero and case study CPTs.",
-    tags: ["WordPress", "Custom Theme", "Contact Form 7"],
-    stack: [
-      { label: "WordPress", type: "wp" },
-      { label: "Custom Theme", type: "theme" },
-      { label: "HTML to WordPress", type: "builder" },
-      { label: "Contact Form 7", type: "plugin" },
-    ]
-  },
-  {
-    name: "SR Sound",
-    url: "https://srsound.ca/",
-    img: "images/site-srsound.webp",
-    desc: "Canadian pro audio, lighting, and video production services company. WordPress site covers event solutions, equipment rentals, installations, and gear sales with a sharp dark-themed layout.",
-    tags: ["WordPress", "Hello Theme", "Elementor Pro", "WPML", "Gravity Form"],
-    stack: [
-      { label: "WordPress", type: "wp" },
-      { label: "Hello Theme", type: "theme" },
-      { label: "Elementor Pro", type: "builder" },
-      { label: "WPML", type: "plugin" },
-      { label: "Gravity Form", type: "plugin" },
-    ]
-  },
-  {
-    name: "4KLA",
-    url: "https://www.4kla.com/",
-    img: "images/site-4kla.webp",
-    desc: "Southern California manufacturer of premium aluminium shade structures — pergolas, patio covers, awnings, and louvered roofs. WordPress site with detailed product taxonomy, gallery, and quote forms.",
-    tags: ["WordPress", "Hello Theme", "Elementor Pro"],
-    stack: [
-      { label: "WordPress", type: "wp" },
-      { label: "Hello Theme", type: "theme" },
-      { label: "Elementor Pro", type: "builder" },
-    ]
-  },
-  {
-    name: "Pete McBride",
-    url: "https://petemcbride.com/",
-    img: "images/site-petemcbride.webp",
-    desc: "Portfolio and editorial site for National Geographic filmmaker and photographer Pete McBride. Features rich photo galleries across expeditions, film showcases, speaking bookings, and press coverage.",
-    tags: ["WordPress", "Custom", "Video Lightbox", "Instagram Feed", "Contact Form 7"],
-    stack: [
-      { label: "WordPress", type: "wp" },
-      { label: "Custom", type: "theme" },
-      { label: "Elementor", type: "builder" },
-      { label: "WordPress Video Lightbox", type: "plugin" },
-      { label: "Instagram Feed Pro", type: "plugin" },
-      { label: "Contact Form 7", type: "plugin" },
-    ]
-  },
-  {
-    name: "The Record Works",
-    url: "https://therecordworks.com/",
-    img: "images/site-therecordworks.webp",
-    desc: "Ontario's entertainment superstore, established 1987, selling new and used music, movies, and video games. One-page WordPress site with animated stat counters, services section, and FAQ accordion.",
-    tags: ["WordPress", "Hello Theme", "Elementor Pro"],
-    stack: [
-      { label: "WordPress", type: "wp" },
-      { label: "Hello Theme", type: "theme" },
-      { label: "Elementor Pro", type: "builder" },
-    ]
-  },
-  {
-    name: "Athah",
-    url: "https://athah.com/",
-    img: "images/site-athah.webp",
-    desc: "Trendy women's fashion e-commerce store selling tops, dresses, skirts, and accessories across India with active social media integration, promotional discount codes, and free shipping offers.",
-    tags: ["Shopify"],
-    stack: [
-      { label: "Shopify" },
-    ]
-  },
-  {
-    name: "TrueRev",
-    url: "https://www.truerev.com/",
-    img: "images/site-truerev.webp",
-    desc: "B2B SaaS platform for subscription revenue management, ASC 606-compliant revenue recognition, and deferred revenue automation. Clean Webflow site with QuickBooks integration highlighted.",
-    tags: ["Webflow"],
-    stack: [
-      { label: "Webflow", type: "wp" },
-    ]
-  },  
-  {
-    name: "IAHV",
-    url: "https://www.iahv.org/",
-    img: "images/site-iahv.webp",
-    desc: "International Association for Human Values — a global NGO running wellness and trauma-relief programmes for veterans, youth, and communities. Multi-regional WordPress site with donation and programme pages.",
-    tags: ["Webflow"],
-    stack: [
-      { label: "Webflow", type: "wp" },
-    ]
-  }
-];
+  <section class="path" id="process">
+    <h2>From first message to long after launch</h2>
+    <div class="rail">
+      <div class="track" aria-hidden="true"><div class="stage" id="s-path"></div></div>
+      <ol id="steps">
+        <li><h3>We talk about the job</h3><p>You tell me what the site has to do and what’s getting in the way. A design, a link or a rough idea is enough to begin.</p></li>
+        <li><h3>I plan it in plain language</h3><p>You see which pages, features and tools are involved before anything is built, so you know how it will work.</p></li>
+        <li><h3>I build on a private copy</h3><p>The work happens on a staging site where you can click around and comment. Your live site carries on untouched.</p></li>
+        <li><h3>I test it, then test it again</h3><p>Phones, browsers, forms, speed and search basics are checked before launch, and once more on the live site afterwards.</p></li>
+        <li><h3>I keep it healthy</h3><p>Updates begin with a backup and run on staging first. If something misbehaves, there’s a way to roll back.</p></li>
+      </ol>
+    </div>
+  </section>
 
-const dotClass = { wp: 'dot-wp', builder: 'dot-builder', theme: 'dot-theme', plugin: 'dot-plugin', platform: 'dot-platform' };
+  <section class="gallery" id="all">
+    <h2>20+ live sites, from hotels to board games</h2>
+    <div class="filters" role="group" aria-label="Filter sites" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </section>
 
-function buildGrid() {
-  const container = document.getElementById('portfolio');
-  projects.forEach((p, i) => {
-    const el = document.createElement('div');
-    el.className = 'project';
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(16px)';
-    el.style.animation = `fadeUp 0.5s forwards ${0.04 + i * 0.04}s`;
-    el.innerHTML = `
-      <div class="image"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
-      <div class="overlay">
-        <h3>${p.name}</h3>
-        <div class="overlay-bottom">
-          <div class="overlay-tags">${p.tags.map(t => `<span class="tag-pill">${t}</span>`).join('')}</div>
-          <button class="info-btn" aria-label="View details">&#8599;</button>
-        </div>
+  <section class="about" id="about">
+    <div class="pair">
+      <div class="stage" id="s-about"><img src="images/sanjay-kumar.webp" alt="Sanjay Kumar" width="460" height="460" loading="lazy"></div>
+      <div class="text">
+        <h2>I’ve led the team, and I still write the code</h2>
+        <p class="lead">I started in 2014 as a front-end developer in Delhi, turning design files into working pages. Getting those details to hold up on every screen is still at the centre of what I do.</p>
+        <p>At Seahawk Media I delivered more than 100 WordPress projects, including work for DreamHost, CloudLinux, Kadence and Thrive Themes. Three years in, I became Head of UI, where I set up the team’s code reviews and standards and mentored junior developers.</p>
+        <p>Today I’m a senior WordPress developer at 2Creative Solutions. I use AI tools to move faster on repetitive work, and I review and test every change myself before it goes live.</p>
       </div>
-    `;
-    el.addEventListener('click', () => openLightbox(i));
-    el.querySelector('.info-btn').addEventListener('click', e => { e.stopPropagation(); openLightbox(i); });
-    container.appendChild(el);
-  });
-}
+    </div>
+    <div class="jobs" id="jobs">
+      <h3>Where I’ve worked</h3>
+      <details open><summary><b>2Creative Solutions</b><span>Senior WordPress Developer</span><time>Apr 2026 to now</time></summary><p>I deliver and maintain eight sites, led the Aura Key Realty rebuild, restored three hacked sites, and built a plugin that automates fixes from search audits. Remote, for a team in Canada.</p></details>
+      <details><summary><b>Seahawk Media</b><span>Head of UI</span><time>Feb 2023 to Mar 2026</time></summary><p>I led UI developers and designers on projects for international clients, and set the team’s Git workflow, interface standards and review process.</p></details>
+      <details><summary><b>Seahawk Media</b><span>Senior UI and WordPress Developer</span><time>Feb 2020 to Jan 2023</time></summary><p>I turned Figma, XD and Photoshop designs into WordPress sites for agencies to deliver under their own name, and built WooCommerce stores with custom checkouts.</p></details>
+      <details><summary><b>Tarasys Info</b><span>Senior UI and WordPress Developer</span><time>Jun 2017 to Jan 2020</time></summary><p>Custom WordPress themes for e-commerce, education and corporate clients, in Noida.</p></details>
+      <details><summary><b>Sanchay Tech</b><span>UI and WordPress Developer</span><time>Oct 2015 to May 2017</time></summary><p>Responsive components and themes, tested across phones and browsers, in Delhi.</p></details>
+      <details><summary><b>Softzenia Technologies</b><span>UI Developer</span><time>Aug 2014 to Oct 2015</time></summary><p>Front-end layouts alongside design and backend teams, in Delhi.</p></details>
+      <p class="small">M.Sc. and B.Sc. in Information Technology, Sikkim Manipal University. Certificates in Generative AI for Developers, PHP and MySQL, and Computer Applications and Graphics. I speak English and Hindi.</p>
+    </div>
+  </section>
 
-function openLightbox(i) {
-  const p = projects[i];
-  document.getElementById('lb-img').src = p.img;
-  document.getElementById('lb-img').alt = p.name;
-  document.getElementById('lb-title').textContent = p.name;
-  document.getElementById('lb-desc').textContent = p.desc;
-  document.getElementById('lb-btn').href = p.url;
-  document.getElementById('lb-stack').innerHTML = p.stack.map(s =>
-    `<div class="lb-stack-item"><span class="dot ${dotClass[s.type]}"></span>${s.label}</div>`
-  ).join('');
-  document.getElementById('lightbox').classList.add('active');
-  document.body.style.overflow = 'hidden';
-}
+  <section class="tools" id="tools">
+    <div class="pair flip">
+      <div class="stage grab" id="s-tools"></div>
+      <div class="text">
+        <h2>The tools in my orbit</h2>
+        <p class="lead">Pick a group to light it up, or spin the planet yourself.</p>
+        <div class="groups" id="groups"></div>
+        <p id="groupsay" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
 
-function closeLightbox() {
-  document.getElementById('lightbox').classList.remove('active');
-  document.body.style.overflow = '';
-}
+  <section class="faq" id="faq">
+    <h2>Good questions to ask before you hire me</h2>
+    <div>
+      <details><summary>Can you work on the site I already have?</summary><p>Yes. I speed up existing sites, fix what’s broken, add pages and features, or rebuild them. I start with a backup and a private copy, so I’m not experimenting on your live site.</p></details>
+      <details><summary>My site has been hacked. What happens first?</summary><p>I remove the malware and any admin accounts that shouldn’t be there, restore clean WordPress files, and reset passwords and keys. Then I add security monitoring and two-factor sign-in to make it much harder to do again.</p></details>
+      <details><summary>Will I be able to edit the site myself?</summary><p>Yes. I build with editors such as Elementor and Gutenberg and set up proper fields for repeating content, so you can change text, photos or products without a developer.</p></details>
+      <details><summary>Do you work with agencies?</summary><p>Yes. I’ve spent years turning agency designs into finished WordPress sites that go out under the agency’s own name. Send the Figma, XD or Photoshop file and I’ll build to it.</p></details>
+      <details><summary>Do you use AI to build websites?</summary><p>I use it for repetitive work, such as converting layouts into page templates, and it has cut build time by roughly 40 to 60 percent. I review, test and approve everything before it reaches your site.</p></details>
+    </div>
+  </section>
 
-document.getElementById('lb-close').addEventListener('click', closeLightbox);
-document.getElementById('lightbox').addEventListener('click', e => {
-  if (e.target === document.getElementById('lightbox')) closeLightbox();
-});
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  <section class="contact" id="contact">
+    <div class="stage" id="s-contact"></div>
+    <div class="card glass">
+      <div>
+        <h2>Tell me about your website</h2>
+        <p>A few lines are plenty. If the site already exists, include its address and what’s bothering you about it.</p>
+        <p class="acts"><a class="btn glass" href="https://www.linkedin.com/in/sanjay-wpdev/" target="_blank" rel="noopener">LinkedIn</a><a class="btn glass" href="https://github.com/sky4it-dev" target="_blank" rel="noopener">GitHub</a></p>
+      </div>
+      <form id="form">
+        <fieldset><legend>I need help with</legend><div id="needs"></div></fieldset>
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Your message<textarea name="msg" rows="5" required></textarea></label>
+        <button class="btn solid">Copy and open LinkedIn</button>
+        <p class="small" id="sent" role="status">Your message is copied, ready to paste into a LinkedIn chat with me.</p>
+      </form>
+    </div>
+    <p class="foot">Sanjay Kumar, Delhi, India. Working with clients worldwide.</p>
+  </section>
+</main>
 
-buildGrid();
-</script>
+<dialog id="viewer" aria-labelledby="v-name">
+  <div class="bar"><strong id="v-name"></strong>
+    <a class="btn solid" id="v-link" target="_blank" rel="noopener">Visit site</a>
+    <button type="button" class="btn glass" id="v-close">Close</button></div>
+  <div class="page" id="v-page" tabindex="0" aria-label="Full page screenshot"><img id="v-img" alt=""></div>
+</dialog>
+
+<script src="projects.js"></script>
+<script src="bubbles.js"></script>
+<script src="main.js"></script>
+<script type="module" src="scene.js"></script>
 </body>
 </html>
