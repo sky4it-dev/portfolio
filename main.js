@@ -167,17 +167,29 @@ viewer.addEventListener('close', () => $('v-img').removeAttribute('src'));
 
 /* ---------- Contact ---------- */
 $('needs').innerHTML = services.map(s => `<label class="chip"><input type="checkbox" name="need" value="${s.tab}">${s.tab}</label>`).join('');
+// Messages are delivered by Web3Forms. This key only allows sending to the inbox it was made for, so it can be public.
+const FORM_KEY = '';
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
-  const f = new FormData(e.target), need = f.getAll('need').join(', ');
-  const text = `Hi Sanjay, I’m ${f.get('name')}.\n${need ? `I need help with: ${need}\n` : ''}\n${f.get('msg')}`;
+  const form = e.target, f = new FormData(form), btn = form.querySelector('button'), sent = $('sent');
+  btn.disabled = true; btn.textContent = 'Sending'; sent.textContent = '';
   try {
-    await navigator.clipboard.writeText(text);
-    $('sent').textContent = 'Copied. Paste it into a message to me on LinkedIn.';
-  } catch { $('sent').textContent = 'Your browser blocked copying. Select your message and copy it, then paste it on LinkedIn.'; }
-  const a = document.createElement('a');
-  a.href = 'https://www.linkedin.com/in/sanjay-wpdev/'; a.target = '_blank'; a.rel = 'noopener';
-  a.click();
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: FORM_KEY, subject: `Portfolio message from ${f.get('name')}`, from_name: 'Portfolio website',
+        name: f.get('name'), email: f.get('email'), 'needs help with': f.getAll('need').join(', ') || 'Not chosen',
+        message: f.get('msg'), botcheck: f.has('botcheck')
+      })
+    });
+    if (!(await res.json()).success) throw new Error('refused');
+    form.reset();
+    sent.textContent = 'Message sent. Thank you, I’ll reply by email.';
+  } catch {
+    sent.innerHTML = 'Your message wasn’t sent, but it’s still here. Try again, or <a href="https://www.linkedin.com/in/sanjay-wpdev/" target="_blank" rel="noopener">message me on LinkedIn</a>.';
+  }
+  btn.disabled = false; btn.textContent = 'Send message';
 });
 
 /* ---------- Scroll: header, dock, lit words, steps ---------- */

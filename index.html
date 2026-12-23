@@ -150,9 +150,11 @@
       <form id="form">
         <fieldset><legend>I need help with</legend><div id="needs"></div></fieldset>
         <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Your email<input name="email" type="email" autocomplete="email" required></label>
         <label>Your message<textarea name="msg" rows="5" required></textarea></label>
-        <button class="btn solid">Copy and open LinkedIn</button>
-        <p class="small" id="sent" role="status">Your message is copied, ready to paste into a LinkedIn chat with me.</p>
+        <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" style="display:none">
+        <button class="btn solid">Send message</button>
+        <p class="small" id="sent" role="status">It comes straight to my inbox, and I’ll reply to the email you give here.</p>
       </form>
     </div>
     <p class="foot">Sanjay Kumar, Delhi, India. Working with clients worldwide.</p>
