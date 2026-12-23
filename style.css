@@ -13,7 +13,7 @@ a { color: inherit; }
 button, input, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.08; }
-h1 { font-weight: 900; font-size: clamp(2.5rem, 5.4vw, 5.2rem); letter-spacing: -.03em; line-height: .98; }
+h1 { font-weight: 900; font-size: clamp(2.5rem, 5.4vw, 64px); letter-spacing: -.03em; line-height: .98; }
 h2 { font-weight: 800; font-size: clamp(2rem, 4.2vw, 3.6rem); letter-spacing: -.02em; }
 h3 { font-weight: 800; font-size: clamp(1.3rem, 2vw, 1.7rem); }
 p { text-wrap: pretty; max-width: 62ch; }
