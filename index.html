@@ -2,178 +2,180 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sanjay Kumar, senior WordPress developer</title>
-<meta name="description" content="Sanjay Kumar is a senior WordPress developer in Delhi and former Head of UI, with 10+ years of building, securing and maintaining WordPress sites.">
-<meta property="og:title" content="Sanjay Kumar, senior WordPress developer">
-<meta property="og:description" content="23 live websites, from custom WordPress themes to WooCommerce, Shopify and Webflow.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sanjay Kumar, WordPress developer</title>
+<meta name="description" content="Sanjay Kumar builds, speeds up, rescues and looks after WordPress websites for businesses and agencies. Based in Delhi, working worldwide.">
+<meta property="og:title" content="Sanjay Kumar, WordPress developer">
+<meta property="og:description" content="WordPress websites built properly, made fast and kept healthy. See 23 live sites.">
+<meta name="theme-color" content="#0f0d3d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
-<meta name="theme-color" content="#2c479d">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Red+Hat+Text:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="modulepreload" href="vendor/three.module.min.js">
 <link rel="modulepreload" href="vendor/three.core.min.js">
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
+<div id="sky" aria-hidden="true"></div>
 <canvas id="scene" aria-hidden="true"></canvas>
-<div id="tip" aria-hidden="true"></div>
 
-<header class="hero" id="top">
-  <nav class="wrap" aria-label="Main">
-    <a class="home" href="#top"><img src="images/sanjay-kumar.webp" alt="" width="44" height="44">Sanjay Kumar</a>
-    <span class="links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></span>
-  </nav>
-  <div class="wrap split">
-    <div class="text">
-      <h1>I build WordPress sites that load fast and hold together all the way down the page.</h1>
-      <p>Senior WordPress developer in Delhi and former Head of UI, with 10+ years of agency work.</p>
-      <a class="button" href="#contact">Get in touch</a>
-    </div>
-    <div class="stage" id="s-ring"><p class="hint">Drag to spin. Tap a page to open it.</p></div>
-  </div>
+<header class="top">
+  <a class="home" href="#top"><img src="images/sanjay-kumar.webp" alt="" width="40" height="40">Sanjay Kumar</a>
+  <a class="btn glass" href="#contact">Start a project</a>
 </header>
 
+<nav class="dock glass" aria-label="Sections">
+  <a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+  <a href="#services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l4 5-9 11L3 9zM3 9h18M9 9l3 11 3-11"/></svg><span>Services</span></a>
+  <a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg><span>Work</span></a>
+  <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c.8-4 4-6 7.500-6s6.700 2 7.500 6"/></svg><span>About</span></a>
+  <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6h17v12h-17zM4 6.500l8 6.500 8-6.500"/></svg><span>Contact</span></a>
+</nav>
+
 <main>
+  <section class="hero" id="top">
+    <div class="text">
+      <h1>Websites that work as hard as you do.</h1>
+      <p class="lead">I’m Sanjay Kumar, a WordPress developer in Delhi. I build new sites, make slow ones fast, bring hacked ones back, and look after them once they’re live.</p>
+      <p class="acts"><a class="btn solid" href="#work">See my work</a><a class="btn glass" href="#services">What I do</a></p>
+    </div>
+    <div class="stage grab" id="s-hero"><p class="hint">Drag to spin. Tap a site to open it.</p></div>
+  </section>
+
+  <section class="say" aria-label="Introduction">
+    <p id="say">A website’s real test comes long after launch day, when pages have piled up, updates are waiting and nobody remembers how it was put together. I build for that day. Clean structure, tested updates and a site your own team can edit without fear.</p>
+  </section>
+
+  <section class="services" id="services">
+    <h2>What does your website need?</h2>
+    <div class="tabs" role="tablist" aria-label="Services" id="tabs"></div>
+    <div class="pair">
+      <div class="stage" id="s-services"></div>
+      <div class="panel" id="panel" role="tabpanel" tabindex="0"></div>
+    </div>
+  </section>
+
   <section class="work" id="work">
-    <div class="wrap split flip">
-      <div class="stage" id="s-work"></div>
-      <div class="text">
-        <h2>Work</h2>
-        <div class="row" id="r-work" tabindex="0" role="group" aria-label="Projects"></div>
-        <div class="ctl">
-          <button type="button" data-step="-1" data-row="r-work" aria-label="Previous project">&larr;</button>
-          <button type="button" data-step="1" data-row="r-work" aria-label="Next project">&rarr;</button>
-          <span id="n-work"></span>
-          <button type="button" class="ghost" id="all" aria-expanded="false" aria-controls="grid">See all as a list</button>
-        </div>
-      </div>
-    </div>
-    <div class="wrap grid" id="grid" hidden></div>
-  </section>
-
-  <section class="results">
-    <div class="wrap split">
-      <div class="text">
-        <h2>What changed on the sites I worked on</h2>
-        <dl class="figures">
-        <div><dt>50 to 85+</dt><dd>typical Google PageSpeed gain across several high-traffic WordPress sites</dd></div>
-        <div><dt>120 to 1</dt><dd>SEO audit errors on a Canadian real estate site, with Semrush Site Health raised to 95+</dd></div>
-        <div><dt>30 to 60%</dt><dd>cut from page load times with caching, CDN, lazy loading and Core Web Vitals work</dd></div>
-        <div><dt>3 sites</dt><dd>recovered after being hacked, then hardened with Sucuri and two-factor sign-in</dd></div>
-      </dl>
-      </div>
-      <div class="stage" id="s-speed"><p class="hint">Press and hold to speed up.</p></div>
+    <h2>Eight sites I look after right now</h2>
+    <p class="lead">Built and maintained with 2Creative Solutions, an agency in Canada. Swipe through, then open any page in full.</p>
+    <div class="stage grab" id="s-work"></div>
+    <div class="cases" id="cases" tabindex="0" role="group" aria-label="Case studies"></div>
+    <div class="ctl">
+      <button type="button" class="round glass" id="prev" aria-label="Previous site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span id="count"></span>
+      <button type="button" class="round glass" id="next" aria-label="Next site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </section>
 
-  <section class="career" id="experience">
-    <div class="wrap split flip">
-      <div class="stage" id="s-steps"><p class="hint">Tap a step. Wider steps are longer jobs.</p></div>
+  <section class="results" id="results">
+    <div class="pair flip">
+      <div class="stage" id="s-results"></div>
       <div class="text">
-        <h2>Experience</h2>
-        <div class="row" id="r-jobs" tabindex="0" role="group" aria-label="Jobs, newest first">
-        <article>
-        <p class="when">Apr 2026 to now</p>
-        <div><h3>Senior WordPress Developer</h3><p class="where">2Creative Solutions Ltd., remote (Canada)</p>
-          <ul>
-            <li>Deliver and maintain eight websites for a Toronto-area real estate team, from staging to launch and ongoing updates.</li>
-            <li>Led the full rebuild and launch of Aura Key Realty, with myRealPage IDX listings across five cities.</li>
-            <li>Rolled out 200+ community pages for BuyOntarioHomes, and built seven financial calculators used across client sites.</li>
-            <li>Built a custom WordPress plugin that automates fixes from Semrush audits.</li>
-            <li>Build with AI agents connected through MCP servers, and review, test and approve every change before it goes live.</li>
-          </ul></div>
-        </article>
-        <article>
-        <p class="when">Feb 2023 to Mar 2026</p>
-        <div><h3>Head of UI</h3><p class="where">Seahawk Media, remote</p>
-          <ul>
-            <li>Led a team of UI developers and designers delivering WordPress projects for international clients.</li>
-            <li>Set up the Git workflow, UI standards and code reviews, and mentored junior developers.</li>
-            <li>Ran performance audits that improved Core Web Vitals, and brought AI-assisted workflows into the team.</li>
-          </ul></div>
-        </article>
-        <article>
-        <p class="when">Feb 2020 to Jan 2023</p>
-        <div><h3>Senior UI and WordPress Developer</h3><p class="where">Seahawk Media, remote</p>
-          <ul>
-            <li>Promoted to Head of UI within three years, after 100+ WordPress projects for brands including DreamHost, CloudLinux, Kadence and Thrive Themes.</li>
-            <li>Turned Figma, XD and Photoshop designs into responsive WordPress sites for white-label agency clients.</li>
-            <li>Built WooCommerce stores with custom checkout flows, and custom themes driven by ACF.</li>
-          </ul></div>
-        </article>
-        <article>
-        <p class="when">Jun 2017 to Jan 2020</p>
-        <div><h3>Senior UI and WordPress Developer</h3><p class="where">Tarasys Info Pvt. Ltd., Noida</p>
-          <p>Custom WordPress themes for e-commerce, education and corporate clients.</p></div>
-        </article>
-        <article>
-        <p class="when">Oct 2015 to May 2017</p>
-        <div><h3>UI and WordPress Developer</h3><p class="where">Sanchay Tech, Delhi</p>
-          <p>Responsive UI components and WordPress themes built to design specifications.</p></div>
-        </article>
-        <article>
-        <p class="when">Aug 2014 to Oct 2015</p>
-        <div><h3>UI Developer</h3><p class="where">Softzenia Technologies India Pvt. Ltd., Delhi</p>
-          <p>Front-end components and responsive layouts with design and backend teams.</p></div>
-        </article>
+        <h2>Slide from before to after</h2>
+        <p class="lead">These figures come from sites I’ve worked on. Move the slider and watch the engine wake up.</p>
+        <div class="slide">
+          <input type="range" id="boost" min="0" max="100" value="0" aria-label="Before to after">
+          <p><span>Before</span><span>After</span></p>
         </div>
-        <div class="ctl">
-          <button type="button" data-step="-1" data-row="r-jobs" aria-label="Newer job">&larr;</button>
-          <button type="button" data-step="1" data-row="r-jobs" aria-label="Earlier job">&rarr;</button>
-          <span id="n-jobs"></span>
-        </div>
+        <dl id="gauges">
+          <div><dt>Google PageSpeed score</dt><dd data-a="50" data-b="85" data-end="85+">50</dd><dd class="note">Typical move across several high-traffic WordPress sites, from about 50 to 85 or more.</dd></div>
+          <div><dt>SEO audit errors</dt><dd data-a="120" data-b="1" data-end="1">120</dd><dd class="note">On brampton-homes.ca, after fixing redirects, titles and descriptions on 100+ pages.</dd></div>
+          <div><dt>Page load time saved</dt><dd data-a="0" data-b="60" data-u="%" data-end="30 to 60%">0%</dd><dd class="note">From caching, a content delivery network, lighter images and less code.</dd></div>
+        </dl>
       </div>
     </div>
+  </section>
+
+  <section class="path" id="process">
+    <h2>From first message to long after launch</h2>
+    <div class="rail">
+      <div class="track" aria-hidden="true"><div class="stage" id="s-path"></div></div>
+      <ol id="steps">
+        <li><h3>We talk about the job</h3><p>You tell me what the site has to do and what’s getting in the way. A design, a link or a rough idea is enough to begin.</p></li>
+        <li><h3>I plan it in plain language</h3><p>You see which pages, features and tools are involved before anything is built, so you know how it will work.</p></li>
+        <li><h3>I build on a private copy</h3><p>The work happens on a staging site where you can click around and comment. Your live site carries on untouched.</p></li>
+        <li><h3>I test it, then test it again</h3><p>Phones, browsers, forms, speed and search basics are checked before launch, and once more on the live site afterwards.</p></li>
+        <li><h3>I keep it healthy</h3><p>Updates begin with a backup and run on staging first. If something misbehaves, there’s a way to roll back.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="gallery" id="all">
+    <h2>23 live sites, from hotels to board games</h2>
+    <div class="filters" role="group" aria-label="Filter sites" id="filters"></div>
+    <div class="grid" id="grid"></div>
   </section>
 
   <section class="about" id="about">
-    <div class="wrap split">
+    <div class="pair">
+      <div class="stage" id="s-about"><img src="images/sanjay-kumar.webp" alt="Sanjay Kumar" width="460" height="460" loading="lazy"></div>
       <div class="text">
-        <img class="face" src="images/sanjay-kumar.webp" alt="Sanjay Kumar" width="120" height="120" loading="lazy">
-        <h2>Builder first, with a team lead's habits.</h2>
-        <p>I started as a UI developer in 2014, joined Seahawk Media in 2020 and was running its UI team three years later. Today I build and look after WordPress sites end to end: themes, plugins, stores, search and security.</p>
-        <p>Updates start with a backup and get tested on staging, with a way to roll back if something breaks.</p>
+        <h2>I’ve led the team, and I still write the code</h2>
+        <p class="lead">I started in 2014 as a front-end developer in Delhi, turning design files into working pages. Getting those details to hold up on every screen is still at the centre of what I do.</p>
+        <p>At Seahawk Media I delivered more than 100 WordPress projects, including work for DreamHost, CloudLinux, Kadence and Thrive Themes. Three years in, I became Head of UI, where I set up the team’s code reviews and standards and mentored junior developers.</p>
+        <p>Today I’m a senior WordPress developer at 2Creative Solutions. I use AI tools to move faster on repetitive work, and I review and test every change myself before it goes live.</p>
       </div>
-      <div class="stage" id="s-skills"><p class="hint">Push the skills around, or tap to scatter them.</p></div>
     </div>
-    <div class="wrap">
-      <dl class="skills">
-        <div><dt>WordPress</dt><dd>Custom themes and plugins, block themes, Full Site Editing, Multisite, multilingual sites, REST API</dd></div>
-        <div><dt>Page builders</dt><dd>Elementor Pro, Kadence, Gutenberg, Bricks, Divi, Beaver Builder, Oxygen, WPBakery</dd></div>
-        <div><dt>Stores and content</dt><dd>WooCommerce checkout and product templates, Advanced Custom Fields, custom post types, Shopify, Webflow</dd></div>
-        <div><dt>Speed and SEO</dt><dd>Core Web Vitals, caching, CDN, image optimisation, technical SEO, schema markup, redirects, Semrush</dd></div>
-        <div><dt>Security and upkeep</dt><dd>Malware removal, hacked site recovery, Sucuri, audits, backups, staging, safe updates and rollback</dd></div>
-        <div><dt>Real estate</dt><dd>myRealPage IDX, listing integration, community pages at scale</dd></div>
-        <div><dt>AI tools</dt><dd>MCP servers for WordPress and Elementor, custom Claude skills, ChatGPT, Lovable</dd></div>
-        <div><dt>Code and design</dt><dd>PHP, MySQL, HTML5, CSS3, JavaScript, jQuery, Sass, Bootstrap, Git, Figma, Adobe XD, Photoshop, Sketch</dd></div>
-        <div><dt>Education</dt><dd>M.Sc. Information Technology, 2014, and B.Sc. Information Technology, 2012, Sikkim Manipal University</dd></div>
-        <div><dt>Languages</dt><dd>English and Hindi</dd></div>
-        <div><dt>Certifications</dt><dd>Generative AI for Developers, LinkedIn Learning. PHP and MySQL Development, Brain Shapers. Computer Applications and Graphics, IMAX Institute</dd></div>
-      </dl>
+    <div class="jobs" id="jobs">
+      <h3>Where I’ve worked</h3>
+      <details open><summary><b>2Creative Solutions</b><span>Senior WordPress Developer</span><time>Apr 2026 to now</time></summary><p>I deliver and maintain eight sites, led the Aura Key Realty rebuild, restored three hacked sites, and built a plugin that automates fixes from search audits. Remote, for a team in Canada.</p></details>
+      <details><summary><b>Seahawk Media</b><span>Head of UI</span><time>Feb 2023 to Mar 2026</time></summary><p>I led UI developers and designers on projects for international clients, and set the team’s Git workflow, interface standards and review process.</p></details>
+      <details><summary><b>Seahawk Media</b><span>Senior UI and WordPress Developer</span><time>Feb 2020 to Jan 2023</time></summary><p>I turned Figma, XD and Photoshop designs into WordPress sites for agencies to deliver under their own name, and built WooCommerce stores with custom checkouts.</p></details>
+      <details><summary><b>Tarasys Info</b><span>Senior UI and WordPress Developer</span><time>Jun 2017 to Jan 2020</time></summary><p>Custom WordPress themes for e-commerce, education and corporate clients, in Noida.</p></details>
+      <details><summary><b>Sanchay Tech</b><span>UI and WordPress Developer</span><time>Oct 2015 to May 2017</time></summary><p>Responsive components and themes, tested across phones and browsers, in Delhi.</p></details>
+      <details><summary><b>Softzenia Technologies</b><span>UI Developer</span><time>Aug 2014 to Oct 2015</time></summary><p>Front-end layouts alongside design and backend teams, in Delhi.</p></details>
+      <p class="small">M.Sc. and B.Sc. in Information Technology, Sikkim Manipal University. Certificates in Generative AI for Developers, PHP and MySQL, and Computer Applications and Graphics. I speak English and Hindi.</p>
     </div>
+  </section>
+
+  <section class="tools" id="tools">
+    <div class="pair flip">
+      <div class="stage grab" id="s-tools"></div>
+      <div class="text">
+        <h2>The tools in my orbit</h2>
+        <p class="lead">Pick a group to light it up, or spin the planet yourself.</p>
+        <div class="groups" id="groups"></div>
+        <p id="groupsay" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2>Good questions to ask before you hire me</h2>
+    <div>
+      <details><summary>Can you work on the site I already have?</summary><p>Yes. I speed up existing sites, fix what’s broken, add pages and features, or rebuild them. I start with a backup and a private copy, so I’m not experimenting on your live site.</p></details>
+      <details><summary>My site has been hacked. What happens first?</summary><p>I remove the malware and any admin accounts that shouldn’t be there, restore clean WordPress files, and reset passwords and keys. Then I add security monitoring and two-factor sign-in to make it much harder to do again.</p></details>
+      <details><summary>Will I be able to edit the site myself?</summary><p>Yes. I build with editors such as Elementor and Gutenberg and set up proper fields for repeating content, so you can change text, photos or products without a developer.</p></details>
+      <details><summary>Do you work with agencies?</summary><p>Yes. I’ve spent years turning agency designs into finished WordPress sites that go out under the agency’s own name. Send the Figma, XD or Photoshop file and I’ll build to it.</p></details>
+      <details><summary>Do you use AI to build websites?</summary><p>I use it for repetitive work, such as converting layouts into page templates, and it has cut build time by roughly 40 to 60 percent. I review, test and approve everything before it reaches your site.</p></details>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="stage" id="s-contact"></div>
+    <div class="card glass">
+      <div>
+        <h2>Tell me about your website</h2>
+        <p>A few lines are plenty. If the site already exists, include its address and what’s bothering you about it.</p>
+        <p class="acts"><a class="btn glass" href="https://www.linkedin.com/in/sanjay-wpdev/" target="_blank" rel="noopener">LinkedIn</a><a class="btn glass" href="https://github.com/sky4it-dev" target="_blank" rel="noopener">GitHub</a></p>
+      </div>
+      <form id="form">
+        <fieldset><legend>I need help with</legend><div id="needs"></div></fieldset>
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Your message<textarea name="msg" rows="5" required></textarea></label>
+        <button class="btn solid">Copy and open LinkedIn</button>
+        <p class="small" id="sent" role="status">Your message is copied, ready to paste into a LinkedIn chat with me.</p>
+      </form>
+    </div>
+    <p class="foot">Sanjay Kumar, Delhi, India. Working with clients worldwide.</p>
   </section>
 </main>
 
-<footer id="contact">
-  <div class="wrap split">
-    <div class="text">
-      <h2>Have a site to build, speed up or rescue?</h2>
-      <p class="mail"><a href="mailto:sanjayk4it@gmail.com">sanjayk4it@gmail.com</a></p>
-      <button class="button" type="button" id="copy">Copy email</button>
-      <p class="links"><a href="https://www.linkedin.com/in/sanjay-wpdev/">LinkedIn</a><a href="https://github.com/sky4it-dev">GitHub</a><span>Delhi, India</span></p>
-    </div>
-    <div class="stage" id="s-end"></div>
-  </div>
-</footer>
-
 <dialog id="viewer" aria-labelledby="v-name">
-  <div class="bar">
-    <strong id="v-name"></strong>
-    <a class="button" id="v-link" target="_blank" rel="noopener">Visit site</a>
-    <button type="button" id="v-close">Close</button>
-  </div>
+  <div class="bar"><strong id="v-name"></strong>
+    <a class="btn solid" id="v-link" target="_blank" rel="noopener">Visit site</a>
+    <button type="button" class="btn glass" id="v-close">Close</button></div>
   <div class="page" id="v-page" tabindex="0" aria-label="Full page screenshot"><img id="v-img" alt=""></div>
 </dialog>
 
