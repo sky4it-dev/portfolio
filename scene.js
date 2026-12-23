@@ -210,7 +210,7 @@ function start(gl) {
   /* ---------- Technology bubbles ----------
      Flat discs shaded as glass balls. Positions are in px from the middle of the hero stage. */
   const rgb = hex => new T.Vector3(...[1, 3, 5].map(k => parseInt(hex.slice(k, k + 2), 16) / 255));
-  const disc = new T.PlaneGeometry(2.3, 2.3), balls = (W < 800 ? bubbles.slice(0, 11) : bubbles).map((b, i, all) => {
+  const disc = new T.PlaneGeometry(2.3, 2.3), balls = (W < 800 ? bubbles.slice(0, 12) : bubbles).map((b, i, all) => {
     const pic = document.createElement('canvas'), map = new T.CanvasTexture(pic);
     pic.width = pic.height = 256; map.anisotropy = 4;
     const u = { uMap: { value: map }, uC: { value: rgb(b.color) }, uTime: clock, uA: { value: 0 }, uPop: { value: 0 }, uSeed: { value: i * 1.3 } };
