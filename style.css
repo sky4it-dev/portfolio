@@ -54,6 +54,9 @@ section { position: relative; padding: clamp(70px, 11vh, 130px) var(--pad); max-
 .stage { position: relative; }
 .grab { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .grab:active { cursor: grabbing; }
+#s-hero { cursor: default; }
+#s-hero.over { cursor: grab; }
+#s-hero.over:active { cursor: grabbing; }
 .hint { position: absolute; bottom: 0; left: 0; right: 0; margin: auto; text-align: center; font-size: .92rem; color: var(--mist); pointer-events: none; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 90px); align-items: center; }
 

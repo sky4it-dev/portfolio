@@ -156,7 +156,7 @@ function start(gl) {
   const loader = new T.TextureLoader(), sheet = new T.PlaneGeometry(1, 1, 24, 1);
   const plates = featured.map((p, i) => {
     const map = loader.load(`images/plate/${p.id}.webp`); map.anisotropy = 8;
-    const u = { uMap: { value: map }, uSize: { value: new T.Vector2(1, 1) }, uOff: { value: 0 }, uShade: { value: 1 }, uBend: { value: 0 }, uA: { value: 1 } };
+    const u = { uMap: { value: map }, uSize: { value: new T.Vector2(1, 1) }, uOff: { value: 0 }, uShade: { value: 1 }, uBend: { value: .12 }, uA: { value: 1 } };
     const m = new T.Mesh(sheet, new T.ShaderMaterial({ uniforms: u, transparent: true, side: T.DoubleSide,
       vertexShader: `uniform float uBend; uniform vec2 uSize; varying vec2 v; void main() { v = uv; vec3 p = vec3(position.xy * uSize, -position.x * position.x * uBend * uSize.x); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); }`,
       fragmentShader: `uniform sampler2D uMap; uniform vec2 uSize; uniform float uOff, uShade, uA; varying vec2 v;
@@ -177,7 +177,7 @@ function start(gl) {
   /* ---------- Pointer ---------- */
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   addEventListener('pointermove', e => { if (calm.matches) return; mouse.tx = e.clientX / innerWidth * 2 - 1; mouse.ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-  const spin = { hero: { a: 0, v: 0, b: 0 }, tools: { a: 0, v: 0, b: 0 } };
+  const spin = { a: 0, v: 0, b: 0 };
   const ray = new T.Raycaster(), pt = new T.Vector2();
   // The shader sizes the plates, so test against a matching flat rectangle
   function hit(e) {
@@ -206,8 +206,124 @@ function start(gl) {
     addEventListener('pointerup', end); addEventListener('pointercancel', end);
   }
   const turner = s => ({ down() { s.held = true; s.v = 0; }, move(dx, dy) { s.a += dx * .006; s.v = dx * .006; s.b = clamp(s.b + dy * .003, -.5, .5); }, up() { s.held = false; } });
-  grab(by.hero.el, { ...turner(spin.hero), tap(e) { const i = hit(e); if (i >= 0) open(i); } });
-  grab(by.tools.el, turner(spin.tools));
+
+  /* ---------- Technology bubbles ----------
+     Flat discs shaded as glass balls. Positions are in px from the middle of the hero stage. */
+  const rgb = hex => new T.Vector3(...[1, 3, 5].map(k => parseInt(hex.slice(k, k + 2), 16) / 255));
+  const disc = new T.PlaneGeometry(2.3, 2.3), balls = (W < 800 ? bubbles.slice(0, 11) : bubbles).map((b, i, all) => {
+    const pic = document.createElement('canvas'), map = new T.CanvasTexture(pic);
+    pic.width = pic.height = 256; map.anisotropy = 4;
+    const u = { uMap: { value: map }, uC: { value: rgb(b.color) }, uTime: clock, uA: { value: 0 }, uPop: { value: 0 }, uSeed: { value: i * 1.3 } };
+    const m = new T.Mesh(disc, new T.ShaderMaterial({ uniforms: u, transparent: true, depthTest: false, depthWrite: false,
+      vertexShader: `varying vec2 v; void main() { v = position.xy; ${pass} }`,
+      fragmentShader: `uniform sampler2D uMap; uniform vec3 uC; uniform float uTime, uA, uPop, uSeed; varying vec2 v;
+        void main() {
+          float d = length(v), px = fwidth(d);
+          if (uPop > 0.) {
+            // Burst: a thin ring and a spray of droplets
+            float a = atan(v.y, v.x), k = floor(a * 14. / 6.28318), off = fract(sin(k * 12.9 + uSeed) * 43758.5);
+            vec2 c = vec2(cos((k + .5) * 6.28318 / 14.), sin((k + .5) * 6.28318 / 14.)) * (.55 + uPop * (.3 + off * .22));
+            float drop = 1. - smoothstep(.05, .07, length(v - c) + uPop * .05), ring = 1. - smoothstep(.0, .05, abs(d - .8 - uPop * .25));
+            float al = max(drop, ring * .5) * (1. - uPop) * uA;
+            gl_FragColor = vec4(mix(uC, vec3(1.), .35), al); return;
+          }
+          float w = 1. + .018 * sin(atan(v.y, v.x) * 3. + uTime * 1.6 + uSeed);
+          float r = d / w, z = sqrt(max(0., 1. - r * r)), f = pow(1. - z, 2.2);
+          vec3 n = vec3(v / w, z);
+          vec3 c = mix(uC * .62, uC * 1.08, smoothstep(-.9, .7, n.y * .8 - n.x * .3));
+          c += uC * .5 * smoothstep(.2, 1., -n.y * .8 + n.x * .45) * (1. - z);
+          // Soap colours along the rim
+          vec3 film = .5 + .5 * cos(6.28318 * (vec3(0., .33, .67) + r * 1.4 + n.y * .5 + uTime * .06 + uSeed));
+          c = mix(c, mix(film, vec3(1.), .35), f * .75);
+          vec4 pic = texture2D(uMap, .5 + n.xy * (.5 - .06 * z));
+          c = mix(c, pic.rgb / max(pic.a, .001), pic.a);
+          float shine = smoothstep(.93, .985, dot(n, normalize(vec3(-.5, .68, .54)))) * .85 + smoothstep(.975, .99, dot(n, normalize(vec3(.52, -.62, .58)))) * .4;
+          c += shine;
+          gl_FragColor = vec4(c, (1. - smoothstep(1. - px * 1.5, 1., r)) * uA * mix(.93, 1., f));
+        }` }));
+    m.frustumCulled = false; m.renderOrder = 3 + i; scene.add(m);
+    const a = i / all.length * Math.PI * 2;
+    return { b, m, u, pic, map, x: Math.cos(a) * 30, y: Math.sin(a) * 30, vx: 0, vy: 0, r: 40, grow: 0, pop: 0, seed: i * 1.7 };
+  });
+  function label({ b, pic, map }) {
+    const g = pic.getContext('2d'), ink = b.ink ? '#17124f' : '#fff';
+    g.clearRect(0, 0, 256, 256); g.fillStyle = ink;
+    const k = b.wide ? 5.4 : 3.75;
+    g.save(); g.translate(128 - 12 * k, 93 - 12 * k); g.scale(k, k); g.fill(new Path2D(b.icon)); g.restore();
+    let size = 35; g.textAlign = 'center';
+    do g.font = `800 ${size--}px 'Red Hat Display', sans-serif`; while (g.measureText(b.name).width > 188);
+    g.fillText(b.name, 128, 178); map.needsUpdate = true;
+  }
+  balls.forEach(label);
+  document.fonts?.load("800 30px 'Red Hat Display'").then(() => balls.forEach(label));
+  const finger = { on: false, x: 0, y: 0, vx: 0, vy: 0, ball: null };
+  const local = e => ({ x: e.clientX - W / 2 - by.hero.x, y: H / 2 - e.clientY - by.hero.y });
+  const under = p => balls.filter(b => !b.pop && Math.hypot(b.x - p.x, b.y - p.y) < b.r).pop();
+  const saying = $('bubblesay');
+  by.hero.el.addEventListener('pointerdown', e => { finger.ball = under(local(e)) || null; });
+  for (const k of ['pointermove', 'pointerdown']) by.hero.el.addEventListener(k, e => { const p = local(e); finger.on = true; finger.x = p.x; finger.y = p.y; by.hero.el.classList.toggle('over', !!under(p)); });
+  by.hero.el.addEventListener('pointerleave', () => { finger.on = false; });
+  grab(by.hero.el, {
+    move(dx, dy) {
+      const b = finger.ball;
+      if (b) { b.x += dx; b.y -= dy; b.vx = mix(b.vx, dx * 40, .5); b.vy = mix(b.vy, -dy * 40, .5); b.held = true; }
+      else for (const q of balls) { q.vx += dx * 3; q.vy -= dy * 3; }
+    },
+    up() { if (finger.ball) finger.ball.held = false; finger.on = false; },
+    tap() {
+      const b = finger.ball;
+      if (!b) return;
+      b.pop = .001; saying.textContent = `${b.b.name}: ${b.b.say}`;
+      // The burst pushes its neighbours away
+      for (const q of balls) if (q !== b) { const x = q.x - b.x, y = q.y - b.y, l = Math.hypot(x, y) || 1, k = 42000 / (l + 40); q.vx += x / l * k; q.vy += y / l * k; }
+    }
+  });
+  function moveBubbles(dt, still, ox, oy, R) {
+    const s = by.hero, out = ease(clamp(s.near * 1.7)), unit = Math.sqrt(s.w * s.h) * (W < 800 ? .094 : .077);
+    if (out < .01) { balls.forEach(b => b.m.visible = false); return; }
+    const hw = s.w / 2 - 4, hh = s.h / 2 - 26, px = ox - s.x, py = oy - s.y, steps = 2, h = dt / steps;
+    for (let n = 0; n < steps; n++) {
+      balls.forEach((b, i) => {
+        if (b.pop) return;
+        b.r = unit * b.b.size * (.25 + .75 * b.grow);
+        const l = Math.hypot(b.x, b.y) || 1;
+        if (!b.held) {
+          // A slow swirl, a gentle pull inwards and a little drift
+          const drift = still ? 0 : 1;
+          b.vx += (-b.x * .55 - b.y / l * 13 * drift + Math.sin(time * .7 + b.seed) * 16 * drift) * h;
+          b.vy += (-b.y * .55 + b.x / l * 13 * drift + Math.cos(time * .6 + b.seed * 2) * 16 * drift) * h;
+          const damp = Math.exp(-h * 1.1); b.vx *= damp; b.vy *= damp;
+          b.x += b.vx * h; b.y += b.vy * h;
+          if (finger.on && !finger.ball) { const x = b.x - finger.x, y = b.y - finger.y, q = Math.hypot(x, y) || 1, reach = b.r * 1.35; if (q < reach && q > b.r * .8) { b.vx += x / q * 260 * h; b.vy += y / q * 260 * h; } }
+        }
+        // Keep off the planet, allowing some overlap, and inside the stage
+        const x = b.x - px, y = b.y - py, q = Math.hypot(x, y) || 1, min = R + b.r * .55;
+        if (q < min && !b.held) { const k = Math.min(min - q, 400 * h); b.x += x / q * k; b.y += y / q * k; }
+        if (Math.abs(b.x) > hw - b.r) { b.x = Math.sign(b.x) * (hw - b.r); b.vx *= -.6; }
+        if (Math.abs(b.y) > hh - b.r) { b.y = Math.sign(b.y) * (hh - b.r); b.vy *= -.6; }
+        for (let k = 0; k < i; k++) {
+          const c = balls[k];
+          if (c.pop) continue;
+          const x = b.x - c.x, y = b.y - c.y, q = Math.hypot(x, y) || 1, gap = b.r + c.r + 3 - q;
+          if (gap <= 0) continue;
+          const nx = x / q, ny = y / q, share = b.held ? 0 : c.held ? 1 : .5;
+          b.x += nx * gap * share; b.y += ny * gap * share; c.x -= nx * gap * (1 - share); c.y -= ny * gap * (1 - share);
+          const hit = (b.vx - c.vx) * nx + (b.vy - c.vy) * ny;
+          if (hit < 0) { const j = hit * .85; if (!b.held) { b.vx -= j * nx; b.vy -= j * ny; } if (!c.held) { c.vx += j * nx; c.vy += j * ny; } }
+        }
+      });
+    }
+    balls.forEach((b, i) => {
+      if (b.pop) { b.pop += dt * 2; if (b.pop > 2.2) { b.pop = 0; b.grow = 0; b.x = px + Math.cos(b.seed) * R; b.y = py + Math.sin(b.seed) * R; b.vx = b.vy = 0; } }
+      else b.grow = still ? 1 : clamp(b.grow + dt * (time > .2 + i * .07 ? 1.3 : 0));
+      // Bubbles float off at their own pace as the page scrolls away
+      const lift = (1 - out) * (60 + (i % 4) * 70), k = b.pop ? 1 : ease(b.grow);
+      b.m.visible = b.pop < 1;
+      b.m.position.set(s.x + b.x, s.y + b.y + lift, 0); b.m.scale.setScalar(Math.max(.01, unit * b.b.size * k));
+      b.u.uPop.value = b.pop; b.u.uA.value = out;
+    });
+  }
+  grab(by.tools.el, turner(spin));
   let from = 0, plateW = 300, poke = 0;
   grab(by.work.el, {
     down() { from = Math.round(place()); },
@@ -228,7 +344,7 @@ function start(gl) {
   let time = 0, turn = 0, power = 0, rush = 0, leanX = 0, leanZ = 0, before = performance.now(), slow = 0, frames = 0;
   // s: size against its stage, x and z: lean, v: turning speed, o: how wide the orbit lines sit
   const pose = {
-    hero: { s: .25, x: .12, z: -.25, v: .25, o: 1.75 }, services: { s: .36, x: .22, z: .1, v: .5, o: 1.5 },
+    hero: { s: .2, x: .12, z: -.25, v: .25, o: 1.75 }, services: { s: .36, x: .22, z: .1, v: .5, o: 1.5 },
     work: { s: .34, x: .1, z: 0, v: .2, o: 2 }, results: { s: .39, x: 1.1, z: .35, v: 1, o: 1.2 },
     path: { s: .3, x: .2, z: 0, v: 1.2, o: 1.5 }, about: { s: .4, x: 1.32, z: .15, v: .4, o: 1.12 },
     tools: { s: .22, x: .1, z: 0, v: .3, o: 1.9 }, contact: { s: .36, x: .95, z: -.5, v: .5, o: 1.35 }
@@ -292,40 +408,29 @@ function start(gl) {
       p.m.scale.setScalar(R * (.05 + (i % 3) * .025) * p.want); p.m.rotation.set(time + i, time * .7 + i * 2, i);
     });
 
-    // Website plates circle the first planet, then fan out as case studies
-    const sh = spin.hero, inHero = Math.abs(by.hero.y) < Math.abs(by.work.y), s = inHero ? by.hero : by.work;
-    // The first project holds the front for a few seconds before the circle starts turning
-    if (!sh.held) { sh.v *= Math.exp(-dt * 2.5); sh.a += sh.v + (still || time < 5 ? 0 : dt * .16); sh.b *= Math.exp(-dt * 1.2); }
-    const out = ease(clamp(s.near * 1.6)) * (inHero && !still ? ease(clamp((time - .3) / 1.6)) : 1), at = place();
-    plateW = Math.min(by.work.h * .62, by.work.w * .6);
+    // The case studies fan out of the planet
+    const s = by.work, out = ease(clamp(s.near * 1.6)), at = place(), c = plates.length;
+    plateW = Math.min(s.h * .62, s.w * .6);
     plates.forEach((p, i) => {
       p.m.visible = out > .02;
       if (!p.m.visible) return;
-      let x, y, z, w, h, rx, ry, off = 0;
-      if (inHero) {
-        const g = i / plates.length * Math.PI * 2 + sh.a, r = Math.min(s.w * .43, s.h * .52), k = Math.cos(g);
-        w = Math.min(s.w * .3, s.h * .32); h = w * .78;
-        x = Math.sin(g) * r; z = k * r * .95; y = -k * s.h * (.17 + sh.b * .5) + x * .24; ry = Math.sin(g) * .75; rx = -.06;
-        p.u.uShade.value = mix(.42, 1, ease(clamp(k * .5 + .55))); p.u.uBend.value = .35; p.dwell = 0;
-      } else {
-        // Wraps round, so there is always a site on both sides
-        const c = plates.length, d = ((i - at + c * 1.5) % c) - c / 2, n = Math.min(Math.abs(d), 3);
-        w = plateW; h = Math.min(w * 1.32, s.h * .94);
-        x = Math.sign(d) * (Math.min(n, 1) * w * .86 + Math.max(0, n - 1) * w * .5); y = 0; z = -n * w * .5 + 60;
-        ry = -clamp(d, -1, 1) * .62 + (n < 1 ? mouse.x * .12 : 0); rx = mouse.y * .06;
-        // The page in front slowly scrolls itself
-        p.dwell = n < .5 && !still ? p.dwell + dt : 0; off = .5 - .5 * Math.cos(Math.max(0, p.dwell - 2) * .4);
-        p.u.uShade.value = mix(1, .34, n / 3); p.u.uBend.value = .12;
-      }
-      p.off += (off - p.off) * lag * .5;
-      p.m.position.set(s.x + x * out, s.y + y * out, z * out); p.m.scale.setScalar(.2 + .8 * out);
-      p.u.uSize.value.set(w, h); p.u.uOff.value = p.off; p.u.uA.value = out * (inHero ? 1 : clamp(3.5 - Math.abs(((i - at + 12) % 8) - 4)));
-      p.m.rotation.set(rx, ry + (1 - out) * 2.4, 0);
+      // Wraps round, so there is always a site on both sides
+      const d = ((i - at + c * 1.5) % c) - c / 2, n = Math.min(Math.abs(d), 3), w = plateW, h = Math.min(w * 1.32, s.h * .94);
+      const x = Math.sign(d) * (Math.min(n, 1) * w * .86 + Math.max(0, n - 1) * w * .5);
+      // The page in front slowly scrolls itself
+      p.dwell = n < .5 && !still ? p.dwell + dt : 0;
+      p.off += (.5 - .5 * Math.cos(Math.max(0, p.dwell - 2) * .4) - p.off) * lag * .5;
+      p.m.position.set(s.x + x * out, s.y, (60 - n * w * .5) * out); p.m.scale.setScalar(.2 + .8 * out);
+      p.m.rotation.set(mouse.y * .06, -clamp(d, -1, 1) * .62 + (n < 1 ? mouse.x * .12 : 0) + (1 - out) * 2.4, 0);
+      p.u.uSize.value.set(w, h); p.u.uOff.value = p.off; p.u.uShade.value = mix(1, .34, n / 3);
+      p.u.uA.value = out * clamp(3.5 - Math.abs(d));
       p.m.updateMatrixWorld();
     });
 
+    moveBubbles(dt, still, ox, oy, R);
+
     // Tool names circle their own planet
-    const tl = by.tools, ts = spin.tools;
+    const tl = by.tools, ts = spin;
     if (tl.near > 0) {
       if (!ts.held) { ts.v *= Math.exp(-dt * 2); ts.a += ts.v + (still ? 0 : dt * .18); ts.b *= Math.exp(-dt * .8); }
       e.set(.25 + ts.b, ts.a, 0);
