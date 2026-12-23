@@ -230,11 +230,11 @@ function start(gl) {
           float w = 1. + .018 * sin(atan(v.y, v.x) * 3. + uTime * 1.6 + uSeed);
           float r = d / w, z = sqrt(max(0., 1. - r * r)), f = pow(1. - z, 2.2);
           vec3 n = vec3(v / w, z);
-          vec3 c = mix(uC * .62, uC * 1.08, smoothstep(-.9, .7, n.y * .8 - n.x * .3));
-          c += uC * .5 * smoothstep(.2, 1., -n.y * .8 + n.x * .45) * (1. - z);
-          // Soap colours along the rim
+          vec3 c = mix(uC * .78, uC * 1.06, smoothstep(-.9, .4, n.y * .8 - n.x * .3));
+          c += uC * .3 * smoothstep(.2, 1., -n.y * .8 + n.x * .45) * (1. - z);
+          // A light rim with only a hint of soap colour, so the brand colour stays true
           vec3 film = .5 + .5 * cos(6.28318 * (vec3(0., .33, .67) + r * 1.4 + n.y * .5 + uTime * .06 + uSeed));
-          c = mix(c, mix(film, vec3(1.), .35), f * .75);
+          c = mix(c, mix(film, mix(uC, vec3(1.), .6), .72), f * .7);
           vec4 pic = texture2D(uMap, .5 + n.xy * (.5 - .06 * z));
           c = mix(c, pic.rgb / max(pic.a, .001), pic.a);
           float shine = smoothstep(.93, .985, dot(n, normalize(vec3(-.5, .68, .54)))) * .85 + smoothstep(.975, .99, dot(n, normalize(vec3(.52, -.62, .58)))) * .4;
@@ -249,7 +249,13 @@ function start(gl) {
     const g = pic.getContext('2d'), ink = b.ink ? '#17124f' : '#fff';
     g.clearRect(0, 0, 256, 256); g.fillStyle = ink;
     const k = b.wide ? 5.4 : 3.75;
-    g.save(); g.translate(128 - 12 * k, 93 - 12 * k); g.scale(k, k); g.fill(new Path2D(b.icon)); g.restore();
+    g.save(); g.translate(128 - 12 * k, 93 - 12 * k); g.scale(k, k);
+    if (b.name === 'Figma') {
+      for (const [c, x, y, r] of [['#f24e1e', 4, 0, [4, 0, 0, 4]], ['#ff7262', 12, 0, [0, 4, 4, 0]], ['#a259ff', 4, 8, [4, 0, 0, 4]], ['#1abcfe', 12, 8, 4], ['#0acf83', 4, 16, [4, 0, 4, 4]]]) {
+        g.fillStyle = c; g.beginPath(); g.roundRect(x, y, 8, 8, r); g.fill();
+      }
+    } else g.fill(new Path2D(b.icon));
+    g.restore(); g.fillStyle = ink;
     let size = 35; g.textAlign = 'center';
     do g.font = `800 ${size--}px 'Red Hat Display', sans-serif`; while (g.measureText(b.name).width > 188);
     g.fillText(b.name, 128, 178); map.needsUpdate = true;
