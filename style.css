@@ -13,7 +13,7 @@ a { color: inherit; }
 button, input, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.08; }
-h1 { font-weight: 900; font-size: clamp(2.7rem, 6.2vw, 5.6rem); letter-spacing: -.03em; line-height: .98; }
+h1 { font-weight: 900; font-size: clamp(2.5rem, 5.4vw, 5.2rem); letter-spacing: -.03em; line-height: .98; }
 h2 { font-weight: 800; font-size: clamp(2rem, 4.2vw, 3.6rem); letter-spacing: -.02em; }
 h3 { font-weight: 800; font-size: clamp(1.3rem, 2vw, 1.7rem); }
 p { text-wrap: pretty; max-width: 62ch; }
@@ -196,6 +196,7 @@ dialog::backdrop { background: rgba(9, 7, 40, .75); }
   .dock a { width: min(17.5vw, 74px); height: 52px; align-content: center; }
   .dock span { position: static; opacity: 1; translate: 0; background: none; color: inherit; padding: 0; font-size: .74rem; line-height: 1.2; }
   .pair, .hero, .faq, .card { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: clamp(2rem, 11vw, 3.8rem); }
   .hero { padding-block: 62px 100px; min-height: 0; gap: 12px; }
   .hero .stage { height: 39svh; min-height: 290px; order: -1; margin-inline: calc(var(--pad) * -1); }
   .hero .acts { margin-top: 20px; }
