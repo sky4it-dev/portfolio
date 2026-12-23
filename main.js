@@ -4,7 +4,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const viewer = $('viewer');
 const featured = projects.filter(p => p.now);
 // Shared with scene.js
-const state = { service: 0, boost: 0, group: 0 };
+const state = { service: 0, group: 0 };
 
 const services = [
   { tab: 'A new website', shape: 'gem', title: 'A new site, true to the design',
@@ -97,42 +97,29 @@ $('prev').onclick = () => goTo(Math.round(place()) - 1);
 $('next').onclick = () => goTo(Math.round(place()) + 1);
 count();
 
-/* ---------- Before and after ---------- */
-const boost = $('boost'), figures = [...document.querySelectorAll('#gauges [data-a]')];
-function setBoost(v) {
-  state.boost = v / 100;
-  for (const d of figures) {
-    const n = Math.round(+d.dataset.a + (d.dataset.b - d.dataset.a) * state.boost);
-    d.textContent = v >= 99 ? d.dataset.end : n + (d.dataset.u || '');
-  }
-}
-let touched = false;
-boost.addEventListener('input', () => { touched = true; setBoost(+boost.value); });
-// Plays through once when it first comes into view
-new IntersectionObserver((seen, ob) => {
-  if (!seen[0].isIntersecting) return;
-  ob.disconnect();
-  if (calm.matches) { boost.value = 100; return setBoost(100); }
-  const t0 = performance.now() + 500;
-  requestAnimationFrame(function run(t) {
-    if (touched) return;
-    const k = Math.min(1, Math.max(0, (t - t0) / 2400)), v = 100 * k * k * (3 - 2 * k);
-    boost.value = v; setBoost(v);
-    if (k < 1) requestAnimationFrame(run);
-  });
-}, { threshold: .9 }).observe(boost);
-
 /* ---------- All sites ---------- */
 $('filters').innerHTML = Object.entries(kinds).map(([k, n]) => `<button type="button" class="chip" data-kind="${k}" aria-pressed="${k === 'all'}">${n}</button>`).join('');
 $('grid').innerHTML = projects.map((p, i) => `<button type="button" class="tile" data-open="${i}" data-is="${p.kind}">
   <span><img src="images/thumb/${p.id}.webp" alt="" width="560" height="644" loading="lazy"></span><b>${p.name}</b><em>${p.desc}</em></button>`).join('');
-const tiles = [...$('grid').children];
+const tiles = [...$('grid').children], FIRST = 12;
+let kind = 'all', whole = false;
+function showTiles() {
+  const fit = tiles.filter(t => kind === 'all' || t.dataset.is === kind);
+  for (const t of tiles) t.hidden = !fit.includes(t) || (!whole && fit.indexOf(t) >= FIRST);
+  $('more').parentNode.hidden = whole || fit.length <= FIRST;
+}
+showTiles();
+$('more').onclick = () => {
+  const next = tiles.find(t => t.hidden && (kind === 'all' || t.dataset.is === kind));
+  whole = true; showTiles();
+  next?.focus({ preventScroll: true });
+};
 $('filters').addEventListener('click', e => {
   const k = e.target.dataset.kind;
   if (!k) return;
   const run = () => {
     for (const b of $('filters').children) b.setAttribute('aria-pressed', b === e.target);
-    for (const t of tiles) t.hidden = k !== 'all' && t.dataset.is !== k;
+    kind = k; whole = false; showTiles();
   };
   if (!document.startViewTransition || calm.matches) return run();
   // Named only while filtering, so tiles glide to their new places

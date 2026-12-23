@@ -52,7 +52,7 @@ const VERT = SHAPE + `
     gl_Position = projectionMatrix * mv;
   }`;
 const FRAG = SHAPE + `
-  uniform float uTime, uDim, uDull, uHue; varying vec2 vG; varying vec3 vV; varying mat3 vM;
+  uniform float uTime, uDim, uHue; varying vec2 vG; varying vec3 vV; varying mat3 vM;
   vec3 face(vec3 d, vec4 p[${MAXP}]) { float m = -1.; vec3 n = d; for (int i = 0; i < ${MAXP}; i++) { float k = dot(p[i].xyz, d) / p[i].w; if (k > m) { m = k; n = p[i].xyz; } } return n; }
   vec3 norm(int mode, vec4 p[${MAXP}]) { if (mode == 0) return dirOf(vG); if (mode == 1) return face(dirOf(vG), p); return ringN(vG); }
   // A painted sky: indigo shadow, orchid above, blue and cyan below, one white light
@@ -73,7 +73,6 @@ const FRAG = SHAPE + `
     vec3 c = mix(sky(n) * .82 + sky(r) * .26, sky(r) * .62 + sky(vec3(t.x * 2.4, -t.y * 2.4, t.z)) * .5, cutness);
     c += vec3(.55, .8, 1.) * f * .75;
     c = mix(c, c.brg, uHue);
-    c = mix(c, vec3(dot(c, vec3(.3, .5, .2))) * vec3(.46, .44, .7), uDull);
     gl_FragColor = vec4(c, uDim);
   }`;
 
@@ -89,7 +88,7 @@ function start(gl) {
   size();
   addEventListener('resize', size);
 
-  const names = ['hero', 'services', 'work', 'results', 'path', 'about', 'tools', 'contact'];
+  const names = ['hero', 'services', 'work', 'path', 'about', 'tools', 'contact'];
   const st = names.map(k => ({ k, el: $('s-' + k) })), by = Object.fromEntries(st.map(s => [s.k, s]));
   function measure() {
     for (const s of st) {
@@ -105,7 +104,7 @@ function start(gl) {
   const clock = { value: 0 };
   function pearl(shape, geo = rough) {
     const u = { uModeA: { value: shape.mode }, uModeB: { value: shape.mode }, uPA: { value: shape.planes }, uPB: { value: shape.planes },
-      uRA: { value: shape.r }, uRB: { value: shape.r }, uT: { value: 1 }, uTime: clock, uDim: { value: 1 }, uDull: { value: 0 }, uHue: { value: 0 } };
+      uRA: { value: shape.r }, uRB: { value: shape.r }, uT: { value: 1 }, uTime: clock, uDim: { value: 1 }, uHue: { value: 0 } };
     const m = new T.Mesh(geo, new T.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: u, transparent: true, side: T.DoubleSide }));
     m.frustumCulled = false; scene.add(m);
     return { m, u, want: 0 };
@@ -265,7 +264,8 @@ function start(gl) {
   const finger = { on: false, x: 0, y: 0, vx: 0, vy: 0, ball: null };
   const local = e => ({ x: e.clientX - W / 2 - by.hero.x, y: H / 2 - e.clientY - by.hero.y });
   const under = p => balls.filter(b => !b.pop && Math.hypot(b.x - p.x, b.y - p.y) < b.r).pop();
-  const saying = $('bubblesay');
+  let hush;
+  function say(text) { $('bubblesay').textContent = text; clearTimeout(hush); hush = setTimeout(() => $('bubblesay').textContent = '', 5000); }
   by.hero.el.addEventListener('pointerdown', e => { finger.ball = under(local(e)) || null; });
   for (const k of ['pointermove', 'pointerdown']) by.hero.el.addEventListener(k, e => { const p = local(e); finger.on = true; finger.x = p.x; finger.y = p.y; by.hero.el.classList.toggle('over', !!under(p)); });
   by.hero.el.addEventListener('pointerleave', () => { finger.on = false; });
@@ -279,7 +279,7 @@ function start(gl) {
     tap() {
       const b = finger.ball;
       if (!b) return;
-      b.pop = .001; saying.textContent = `${b.b.name}: ${b.b.say}`;
+      b.pop = .001; say(`${b.b.name}: ${b.b.say}`);
       // The burst pushes its neighbours away
       for (const q of balls) if (q !== b) { const x = q.x - b.x, y = q.y - b.y, l = Math.hypot(x, y) || 1, k = 42000 / (l + 40); q.vx += x / l * k; q.vy += y / l * k; }
     }
@@ -347,15 +347,15 @@ function start(gl) {
   /* ---------- Per frame ---------- */
   const ball = tags.map((_, i) => { const y = 1 - (i + .5) / tags.length * 2, a = i * 2.39996, r = Math.sqrt(1 - y * y); return new T.Vector3(Math.cos(a) * r, y, Math.sin(a) * r); });
   const e = new T.Euler(), v = new T.Vector3();
-  let time = 0, turn = 0, power = 0, rush = 0, leanX = 0, leanZ = 0, before = performance.now(), slow = 0, frames = 0;
+  let time = 0, turn = 0, leanX = 0, leanZ = 0, before = performance.now(), slow = 0, frames = 0;
   // s: size against its stage, x and z: lean, v: turning speed, o: how wide the orbit lines sit
   const pose = {
     hero: { s: .2, x: .12, z: -.25, v: .25, o: 1.75 }, services: { s: .36, x: .22, z: .1, v: .5, o: 1.5 },
-    work: { s: .34, x: .1, z: 0, v: .2, o: 2 }, results: { s: .39, x: 1.1, z: .35, v: 1, o: 1.2 },
+    work: { s: .34, x: .1, z: 0, v: .2, o: 2 },
     path: { s: .3, x: .2, z: 0, v: 1.2, o: 1.5 }, about: { s: .4, x: 1.32, z: .15, v: .4, o: 1.12 },
     tools: { s: .22, x: .1, z: 0, v: .3, o: 1.9 }, contact: { s: .36, x: .95, z: -.5, v: .5, o: 1.35 }
   };
-  const shapeFor = k => k === 'services' ? S[services[state.service].shape] : k === 'results' || k === 'contact' ? S.ring : k === 'about' ? S.halo : S.planet;
+  const shapeFor = k => k === 'services' ? S[services[state.service].shape] : k === 'contact' ? S.ring : k === 'about' ? S.halo : S.planet;
 
   function frame(now) {
     const dt = clamp((now - before) / 1000, 0, .05), still = calm.matches; before = now;
@@ -363,7 +363,6 @@ function start(gl) {
     clock.value = time;
     const lag = 1 - Math.exp(-dt * 6);
     mouse.x += (mouse.tx - mouse.x) * lag; mouse.y += (mouse.ty - mouse.y) * lag;
-    power += (state.boost - power) * lag;
     measure();
 
     // The two stages either side of the middle of the screen
@@ -371,23 +370,22 @@ function start(gl) {
     for (const s of st) if (s.y >= 0) a = s;
     const b = st[0].y < 0 ? a : st[Math.min(st.indexOf(a) + 1, st.length - 1)];
     const t = a === b ? 0 : ease(ease(clamp(a.y / Math.max(1, a.y - b.y)))), here = (t < .5 ? a : b).k, A = pose[a.k], B = pose[b.k];
-    const travel = Math.sin(Math.PI * t), engine = here === 'results';
+    const travel = Math.sin(Math.PI * t);
     become(shapeFor(here));
     morph = still ? 1 : Math.min(1, morph + dt * 1.5);
     const m = orb.u.uT.value = ease(morph);
     poke *= Math.exp(-dt * 3);
     const R = mix(a.m * A.s, b.m * B.s, t) * (1 - travel * .45) * (1 - Math.sin(Math.PI * m) * .12) * (1 + Math.sin(poke * 9) * poke * .12);
     const ox = mix(a.x, b.x, t), oy = mix(a.y, b.y, t) + (still ? 0 : Math.sin(time * .9) * 6);
-    turn += dt * (still ? 0 : mix(A.v, B.v, t) + poke * 9 + (engine ? power * 4 : 0));
+    turn += dt * (still ? 0 : mix(A.v, B.v, t) + poke * 9);
     leanX += (mix(A.x, B.x, t) - leanX) * lag; leanZ += (mix(A.z, B.z, t) - leanZ) * lag;
     // Behind the case studies the planet sits further back, like a sun
     const deep = (a.k === 'work' ? 1 - t : 0) + (b.k === 'work' && b !== a ? t : 0), oz = -deep * 700;
     orb.m.position.set(ox, oy + deep * R * .9, oz); orb.m.scale.setScalar(R);
-    orb.m.rotation.set(leanX + mouse.y * .18, (shape.mode === 2 ? 0 : turn) + mouse.x * .25, leanZ + (engine ? Math.sin(turn * .4) * .1 : 0));
+    orb.m.rotation.set(leanX + mouse.y * .18, (shape.mode === 2 ? 0 : turn) + mouse.x * .25, leanZ);
     orb.u.uDim.value = 1 - travel * .78;
-    orb.u.uDull.value += ((engine ? 1 - power : 0) * .85 - orb.u.uDull.value) * lag;
-    glow.position.set(ox, oy + deep * R * .9, oz - 10); glow.scale.setScalar(R * (engine ? 4 + power * 2.2 : 5));
-    glow.material.uniforms.uA.value = (1 - travel * .7) * (engine ? .15 + power * .6 : .5);
+    glow.position.set(ox, oy + deep * R * .9, oz - 10); glow.scale.setScalar(R * 5);
+    glow.material.uniforms.uA.value = (1 - travel * .7) * .5;
 
     lines.forEach((l, i) => {
       const face = here === 'about';
@@ -405,10 +403,10 @@ function start(gl) {
       p.m.scale.setScalar(R * [.15, .1, .2][i] * p.want); p.u.uDim.value = 1 - travel * .78;
     });
 
-    // Crystals fly round the engine and the last ring
+    // Crystals fly round the last ring
     shards.forEach((p, i) => {
       const w = turn * .35 + i * .9, r = R * (1.12 + (i % 3) * .24);
-      p.want = mix(p.want, here === 'contact' ? 1 : engine ? power : 0, lag);
+      p.want = mix(p.want, here === 'contact' ? 1 : 0, lag);
       p.m.visible = p.want > .02;
       p.m.position.set(ox + Math.cos(w) * r, oy + Math.sin(w) * r * .8, Math.sin(w * 1.7 + i) * R * .6);
       p.m.scale.setScalar(R * (.05 + (i % 3) * .025) * p.want); p.m.rotation.set(time + i, time * .7 + i * 2, i);
@@ -450,8 +448,7 @@ function start(gl) {
       });
     }
 
-    if (engine) rush += power * dt * .5;
-    starU.uShift.value = scrollY / H * .35 + time * .004 + rush;
+    starU.uShift.value = scrollY / H * .35 + time * .004;
     starU.uMouse.value.set(-mouse.x, mouse.y);
     gl.render(scene, cam);
   }
